@@ -39,7 +39,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
 
 
     return (
-        <div className="contact-page">
+        <div className={`contact-page ${showHero ? 'contact-page--with-hero' : ''}`}>
             {/* First Page: Hero Image Section */}
             {showHero && (
                 <section className="contact-hero-section">

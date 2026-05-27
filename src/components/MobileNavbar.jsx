@@ -11,6 +11,7 @@ const navItems = [
   { label: 'Events',       path: '/events',       icon: CalendarDays },
   { label: 'Achievements', path: '/achievements', icon: Trophy },
   { label: 'Contact',      path: '/contact',      icon: Phone },
+  { label: 'Portal Login',  path: '/login',       icon: LogIn },
 ];
 
 export default function MobileNavbar() {
@@ -40,12 +41,6 @@ export default function MobileNavbar() {
 
         {/* Right actions */}
         <div className="mobile-nav-actions">
-          {/* Portal Login */}
-          <Link to="/login" className="mobile-login-btn">
-            <LogIn size={16} />
-            <span>Login</span>
-          </Link>
-
           {/* Bubble toggle */}
           <motion.button
             className="mobile-bubble-trigger"

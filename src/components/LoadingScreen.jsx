@@ -24,6 +24,7 @@ export default function LoadingScreen() {
         <AnimatePresence>
             {isLoading && (
                 <motion.div
+                    className="app-loading-overlay"
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: "easeInOut" }}
@@ -33,7 +34,6 @@ export default function LoadingScreen() {
                         left: 0,
                         width: '100vw',
                         height: '100vh',
-                        backgroundColor: '#0a0c12',
                         display: 'flex',
                         justifyContent: 'center',
                         alignItems: 'center',
@@ -54,9 +54,10 @@ export default function LoadingScreen() {
                             ease: "easeInOut"
                         }}
                         style={{
-                            width: 'min(150px, 35vw)',
+                            width: 'min(100px, 25vw)',
                             height: 'auto',
-                            objectFit: 'contain'
+                            objectFit: 'contain',
+                            filter: 'drop-shadow(0 0 12px #ff0000)'
                         }}
                     />
                 </motion.div>

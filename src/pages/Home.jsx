@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 import Contact from './Contact';
@@ -53,23 +52,26 @@ const Home = () => {
                         draggable={false}
                     />
                 </picture>
-                {/* Central Logo Overlay */}
-                <div className=''>
-                    <motion.div
-                        className="hero-logo-overlay "
-                        initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-60%" }}
-                        animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                        transition={{ duration: 1, delay: 0.5 }}
-                    >
-                        <img src="/Yazhlogo.png" alt="Main Logo" className="hero-logo-main" />
-                    </motion.div>
-                </div>
-                 <img src="/Yazhsilambam.png" alt="Text Logo" className="hero-logo-text" />
+
+                {/* Central Logo + Text Overlay */}
+                <motion.div
+                    className="hero-logo-overlay"
+                    initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-60%" }}
+                    animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
+                    transition={{ duration: 1, delay: 0.5 }}
+                    style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                    }}
+                >
+                    <img src="/Yazhlogo.png" alt="Main Logo" className="hero-logo-main" />
+                    <img src="/Yazhsilambam.png" alt="Text Logo" className="hero-logo-text" />
+                </motion.div>
             </div>
-           
 
             <AboutUsSection />
-
 
             {/* What We Provide */}
             <section className="bg-dark-overlay pt-20" id="what-we-provide">
@@ -91,7 +93,7 @@ const Home = () => {
 
             <CoachesSection />
 
-            <Contact showHero={false} isShow={false}/>
+            <Contact showHero={false} isShow={false} />
         </div>
     );
 };

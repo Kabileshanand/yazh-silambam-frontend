@@ -26,6 +26,8 @@ const DEFAULT_ITEMS = [
   },
 ];
 
+
+
 export function FluidExpandingGrid({
   items = DEFAULT_ITEMS,
   className,

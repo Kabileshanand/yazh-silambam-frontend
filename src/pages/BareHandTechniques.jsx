@@ -39,7 +39,7 @@ const techniques = [
 
 const BareHandTechniques = () => {
   return (
-    <div className="page-container" style={{ padding: 0, position: 'relative', background: 'transparent' }}>
+    <div className="page-container training-page" style={{ padding: 0, position: 'relative' }}>
       <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.6} speed={0.0003} />
 
       {/* Sticky floating back button */}
@@ -68,7 +68,7 @@ const BareHandTechniques = () => {
         >
           <h1 className="section-title">Bare Hand Techniques</h1>
           <p className="about-text" style={{ maxWidth: '750px', margin: '2rem auto 0' }}>
-            Bare Hand Techniques <span className="text-gold">(Verum Kai Prayogam or Kuthu Varisai)</span> form
+            Bare Hand Techniques <span className="text-gold">(Verum Kai Prayogam)</span> form
             the foundation of Silambam, building agility, power, and self-defense without weapons. These
             unarmed methods prepare the body for armed combat and real-world protection.
           </p>

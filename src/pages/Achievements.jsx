@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, Award } from 'lucide-react';
-import SilkShader from '../components/SilkShader';
 
 const normalizeName = (value) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -19,6 +18,110 @@ const studentPhotoMap = {
 };
 
 const getStudentPhoto = (name) => studentPhotoMap[normalizeName(name)] || null;
+
+const AchievementsSilkBackground = () => {
+    const canvasRef = useRef(null);
+    const animationRef = useRef(null);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return undefined;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return undefined;
+
+        let time = 0;
+        const speed = 0.02;
+        const scale = 2;
+        const noiseIntensity = 0.8;
+
+        const resizeCanvas = () => {
+            const quality = window.innerWidth < 768 ? 0.34 : 0.42;
+            canvas.width = Math.max(260, Math.floor(window.innerWidth * quality));
+            canvas.height = Math.max(260, Math.floor(window.innerHeight * quality));
+        };
+
+        const noise = (x, y) => {
+            const G = 2.71828;
+            const rx = G * Math.sin(G * x);
+            const ry = G * Math.sin(G * y);
+            return (rx * ry * (1 + x)) % 1;
+        };
+
+        const animate = () => {
+            const { width, height } = canvas;
+
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#100807');
+            gradient.addColorStop(0.45, '#211716');
+            gradient.addColorStop(1, '#090505');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            const imageData = ctx.createImageData(width, height);
+            const data = imageData.data;
+
+            for (let y = 0; y < height; y += 1) {
+                for (let x = 0; x < width; x += 1) {
+                    const u = (x / width) * scale;
+                    const v = (y / height) * scale;
+                    const tOffset = speed * time;
+                    const texX = u;
+                    const texY = v + 0.03 * Math.sin(8.0 * texX - tOffset);
+
+                    const pattern = 0.6 + 0.4 * Math.sin(
+                        5.0 * (
+                            texX + texY +
+                            Math.cos(3.0 * texX + 5.0 * texY) +
+                            0.02 * tOffset
+                        ) +
+                        Math.sin(20.0 * (texX + texY - 0.1 * tOffset))
+                    );
+
+                    const rnd = noise(x, y);
+                    const intensity = Math.max(0, pattern - (rnd / 15.0) * noiseIntensity);
+                    const index = (y * width + x) * 4;
+
+                    data[index] = Math.floor(92 * intensity);
+                    data[index + 1] = Math.floor(66 * intensity);
+                    data[index + 2] = Math.floor(60 * intensity);
+                    data[index + 3] = 255;
+                }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+            const overlayGradient = ctx.createRadialGradient(
+                width / 2, height / 2, 0,
+                width / 2, height / 2, Math.max(width, height) / 2
+            );
+            overlayGradient.addColorStop(0, 'rgba(214, 168, 79, 0.04)');
+            overlayGradient.addColorStop(0.52, 'rgba(0, 0, 0, 0.16)');
+            overlayGradient.addColorStop(1, 'rgba(0, 0, 0, 0.66)');
+            ctx.fillStyle = overlayGradient;
+            ctx.fillRect(0, 0, width, height);
+
+            time += 1;
+            animationRef.current = requestAnimationFrame(animate);
+        };
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        animate();
+
+        return () => {
+            window.removeEventListener('resize', resizeCanvas);
+            if (animationRef.current) cancelAnimationFrame(animationRef.current);
+        };
+    }, []);
+
+    return (
+        <div className="achievements-silk-bg" aria-hidden="true">
+            <canvas ref={canvasRef} className="achievements-silk-canvas" />
+            <div className="achievements-silk-overlay"></div>
+        </div>
+    );
+};
 
 
 const StudentPhoto = ({ name, photo }) => {
@@ -134,7 +237,7 @@ const Achievements = () => {
     return (
         <div className="achievements-page" style={{ position: 'relative' }}>
 
-        <SilkShader />
+            <AchievementsSilkBackground />
 
             {/* ── Hero Banner Image ── */}
             <div className="achievements-hero-banner">

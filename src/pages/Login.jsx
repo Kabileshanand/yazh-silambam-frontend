@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { authAPI } from '../api';
 import { User, EyeOff, Eye, AlertCircle } from 'lucide-react';
 
+const GOOGLE_SCRIPT_PORTAL_URL = 'https://script.google.com/macros/s/AKfycbxs9qYo-ZGGq9NW-Y5yKIfnRXJw-e5J4pUpiiLYX885U51as9tWBYgqaVPqr5r29L0r/exec';
+
 const Login = () => {
     const [role, setRole] = useState('student'); // 'student' or 'admin'
     const [email, setEmail] = useState('');
@@ -41,33 +43,10 @@ const Login = () => {
             return;
         }
 
-        try {
-            const loginEmail = !email.includes('@') ? `${email}@yazhsilamba.com` : email;
-            const response = await authAPI.login(loginEmail, password, role);
-
-            if (response.data.success) {
-                const userData = response.data.user;
-                localStorage.setItem('userRole', userData.role || 'student');
-                localStorage.setItem('userUid', userData.uid);
-                navigate('/dashboard', {
-                    state: {
-                        role: userData.role || 'student',
-                        uid: userData.uid,
-                        user: userData
-                    }
-                });
-            } else {
-                setError(response.data.message || 'Login failed');
-            }
-        } catch (err) {
-            console.error('Student Login Error:', err);
-            if (!err.response) {
-                setError('Server is offline. Please contact administrator.');
-            } else {
-                setError(err.response.data?.message || "Invalid credentials. Please check your ID and Password.");
-            }
-        }
-        setLoading(false);
+        const portalUrl = new URL(GOOGLE_SCRIPT_PORTAL_URL);
+        portalUrl.searchParams.set('studentId', email.trim());
+        portalUrl.searchParams.set('passcode', password);
+        window.location.href = portalUrl.toString();
     };
 
     return (
@@ -177,5 +156,4 @@ const Login = () => {
 };
 
 export default Login;
-
 

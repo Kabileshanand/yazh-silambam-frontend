@@ -44,7 +44,7 @@ const weapons = [
 
 const WeaponryTraining = () => {
   return (
-    <div className="page-container" style={{ padding: 0, position: 'relative', background: 'transparent' }}>
+    <div className="page-container training-page" style={{ padding: 0, position: 'relative' }}>
       <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.6} speed={0.0003} />
 
       {/* Sticky floating back button */}
