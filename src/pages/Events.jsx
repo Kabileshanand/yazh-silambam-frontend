@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FluidExpandingGrid from '../components/FluidExpandingGrid';
+import HeroWave from '../components/HeroWave';
 
 const majorEvents = [
   "Salem Hastampatty Muniyappan Temple",
@@ -39,20 +40,23 @@ const Events = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ marginTop: '6rem', padding: '0 clamp(1rem, 4vw, 3rem)' }}
+          className="events-showcase-panel"
         >
-          <div className="events-mag-title" style={{ marginBottom: '1.5rem' }}>
-            <span className="events-mag-title-top" style={{ color: '#111', fontSize: 'clamp(36px, 4vw, 54px)' }}>
-              INTERACTIVE
-            </span>
-            <span className="events-mag-title-bottom" style={{ fontSize: 'clamp(32px, 3.5vw, 46px)' }}>
-              SHOWCASE
-            </span>
+          <HeroWave />
+          <div className="events-showcase-content">
+            <div className="events-mag-title" style={{ marginBottom: '1.5rem' }}>
+              <span className="events-mag-title-top" style={{ fontSize: 'clamp(36px, 4vw, 54px)' }}>
+                INTERACTIVE
+              </span>
+              <span className="events-mag-title-bottom" style={{ fontSize: 'clamp(32px, 3.5vw, 46px)' }}>
+                SHOWCASE
+              </span>
+            </div>
+            <p className="about-text events-showcase-copy" style={{ maxWidth: '750px', marginBottom: '2rem', lineHeight: 1.6 }}>
+              Click on the cards below to explore key event categories and highlights from our training sessions and tournament showcases.
+            </p>
+            <FluidExpandingGrid />
           </div>
-          <p className="about-text" style={{ color: '#333', maxWidth: '750px', marginBottom: '2rem', lineHeight: 1.6 }}>
-            Click on the cards below to explore key event categories and highlights from our training sessions and tournament showcases.
-          </p>
-          <FluidExpandingGrid />
         </motion.div>
       </div>
     </div>

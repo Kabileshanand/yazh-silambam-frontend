@@ -163,6 +163,59 @@
   font-size: 0.85rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.7);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  white-space: pre-line;
+}
+
+.coach-read-more-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  min-height: 34px;
+  padding: 0.45rem 0.9rem 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(120% 140% at 18% 0%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 48%, rgba(186, 15, 22, 0.16) 100%),
+    rgba(8, 8, 12, 0.46);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.coach-read-more-pill:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: rgba(235, 76, 76, 0.45);
+  background:
+    radial-gradient(120% 140% at 18% 0%, rgba(255, 255, 255, 0.24), rgba(235, 76, 76, 0.14) 48%, rgba(186, 15, 22, 0.3) 100%),
+    rgba(22, 8, 10, 0.64);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(235, 76, 76, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.coach-read-more-pill svg {
+  transition: transform 0.22s ease;
+}
+
+.coach-read-more-pill:hover svg {
+  transform: translateX(2px);
 }
 
 /* Mobile Responsiveness */

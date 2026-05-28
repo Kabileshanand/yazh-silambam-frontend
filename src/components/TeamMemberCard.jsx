@@ -90,6 +90,14 @@ export default function TeamMemberCard({
               <p className="bio-text">
                 {description}
               </p>
+              <button
+                type="button"
+                className="coach-read-more-pill"
+                onClick={onNavigate}
+              >
+                <span>Read more</span>
+                <ArrowRight size={14} />
+              </button>
             </div>
           </div>
         </motion.div>

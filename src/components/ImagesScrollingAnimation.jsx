@@ -112,15 +112,21 @@ export const ImagesScrollingAnimation = () => {
       </div>
 
       {/* Pagination Indicators */}
-      <div className="swipe-indicators">
-        {projects.map((_, i) => (
-          <button
-            key={i}
-            className={`swipe-indicator-dot ${i === activeIndex ? "active" : ""}`}
-            onClick={() => scrollToIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
+      <div className="swipe-indicator-row">
+        <div className="swipe-indicators">
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              className={`swipe-indicator-dot ${i === activeIndex ? "active" : ""}`}
+              onClick={() => scrollToIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+        <button className="swipe-next-pill" type="button" onClick={handleNext}>
+          <span>Swipe next</span>
+          <ChevronRight size={14} />
+        </button>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import {
   Star,
   Award,
   Users,
-  Calendar,
+  Trophy,
   CheckCircle,
   Sparkles,
   ArrowRight,
@@ -113,7 +113,7 @@ export default function AboutUsSection() {
   const stats = [
     { icon: <Users />, value: 150, label: "Students Trained", suffix: "+" },
     { icon: <Target />, value: 40, label: "Girls & Women Trained", suffix: "+" },
-    { icon: <Calendar />, value: 20, label: "Achievers", suffix: "+" },
+    { icon: <Trophy />, value: 20, label: "Achievers", suffix: "+" },
     { icon: <TrendingUp />, value: 20, label: "Cultural Performances", suffix: "+" },
   ];
 
@@ -218,7 +218,11 @@ export default function AboutUsSection() {
                 transition={{ duration: 0.8, delay: 0.3 }}
                 whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
               >
-                {/* Video placeholder - User will upload a video here later */}
+                <img
+                  src="/Centreimage.jpeg"
+                  alt="Yazh Silambam Academy training"
+                  className="about-main-img"
+                />
               </motion.div>
 
               {/* Floating accent elements */}

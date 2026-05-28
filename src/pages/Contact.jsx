@@ -118,12 +118,12 @@ const Contact = ({ showHero = true, isShow = true }) => {
                     {/* Social Glass Box */}
                     <div className="social-glass-box">
                         <div className="social-box-column">
-                            <div className="social-icon-circle">
+                            <div className="social-icon-circle social-icon-circle--instagram">
                                 <Instagram size={20} />
                             </div>
-                            <h3 className="social-box-title">Follow on Instagram</h3>
+                            <h3 className="social-box-title">Follow us on Instagram</h3>
                             <p className="social-box-desc">
-                                Join our vibrant community and stay updated with our latest events and classes.
+                                Stay updated with our latest events and classes.
                             </p>
                             <a
                                 href="https://www.instagram.com/yazh_silambam?igsh=MXcwZWsyMWFleHp6dw=="
@@ -136,12 +136,14 @@ const Contact = ({ showHero = true, isShow = true }) => {
                         </div>
                         <div className="social-divider"></div>
                         <div className="social-box-column">
-                            <div className="social-icon-circle">
+                            <div className="social-icon-circle social-icon-circle--youtube">
                                 <Youtube size={20} />
                             </div>
-                            <h3 className="social-box-title">Subscribe on YouTube</h3>
+                            <h3 className="social-box-title">Subscribe us on YouTube</h3>
                             <p className="social-box-desc">
-                                Watch our latest tutorials, performances, and martial arts training.
+                                Tutorials, performances, and training — all in one place.
+
+
                             </p>
                             <a
                                 href="https://youtube.com/@yazhsilambam?si=Rnyb8ZEMOC1jhhVL"
