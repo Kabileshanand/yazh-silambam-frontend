@@ -46,101 +46,131 @@ const Signup = () => {
         }
     };
 
+    const inputClass = "w-full bg-white/5 border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all text-sm placeholder:text-gray-500";
+
     return (
-        <div className="login-page-wrapper">
-            <div className="login-nature-bg"></div>
-            <div className="login-overlay"></div>
+        <div className="min-h-screen flex items-center justify-center bg-black relative overflow-hidden">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-black to-gray-900" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(186,15,22,0.08)_0%,transparent_60%)]" />
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="login-glass-card"
-                style={{ maxWidth: '460px' }}
+                className="relative z-10 w-full max-w-md mx-4"
             >
-                <div className="login-header">
-                    <h1 className="login-title">Student Registration</h1>
-                    <p className="login-subtitle">Fill in the details to create a student account</p>
-                </div>
-
-                {error && (
-                    <div className="login-error-msg flex items-center justify-center gap-2">
-                        <AlertCircle size={16} />
-                        {error}
-                    </div>
-                )}
-
-                <form className="login-form" onSubmit={handleSubmit}>
-                    <div className="login-input-group">
-                        <input
-                            type="text"
-                            name="studentName"
-                            placeholder="Student Full Name"
-                            className="login-field"
-                            value={formData.studentName}
-                            onChange={handleChange}
-                            required
-                        />
-                        <User className="login-field-icon" size={20} />
+                {/* Card */}
+                <div className="bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
+                    {/* Header */}
+                    <div className="text-center mb-8">
+                        <div className="w-16 h-16 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mx-auto mb-4">
+                            <User size={28} className="text-gold" />
+                        </div>
+                        <h1 className="text-2xl font-bold text-white tracking-tight">Student Registration</h1>
+                        <p className="text-sm text-gray-400 mt-1">Fill in the details to create a student account</p>
                     </div>
 
-                    <div className="login-input-group">
-                        <input
-                            type="text"
-                            name="fatherName"
-                            placeholder="Father's Name"
-                            className="login-field"
-                            value={formData.fatherName}
-                            onChange={handleChange}
-                            required
-                        />
-                        <User className="login-field-icon" size={20} />
+                    {/* Error */}
+                    {error && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="flex items-center gap-2 text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 mb-6 text-sm"
+                        >
+                            <AlertCircle size={16} className="shrink-0" />
+                            {error}
+                        </motion.div>
+                    )}
+
+                    <form className="space-y-4" onSubmit={handleSubmit}>
+                        {/* Student Name */}
+                        <div className="relative">
+                            <input
+                                type="text"
+                                name="studentName"
+                                placeholder="Student Full Name"
+                                className={inputClass}
+                                value={formData.studentName}
+                                onChange={handleChange}
+                                required
+                            />
+                            <User className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
+                        </div>
+
+                        {/* Father's Name */}
+                        <div className="relative">
+                            <input
+                                type="text"
+                                name="fatherName"
+                                placeholder="Father's Name"
+                                className={inputClass}
+                                value={formData.fatherName}
+                                onChange={handleChange}
+                                required
+                            />
+                            <User className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500" size={16} />
+                        </div>
+
+                        {/* Date of Birth */}
+                        <div className="relative">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">
+                                Date of Birth
+                            </label>
+                            <input
+                                type="date"
+                                name="dob"
+                                className={inputClass}
+                                value={formData.dob}
+                                onChange={handleChange}
+                                required
+                                style={{ colorScheme: 'dark' }}
+                            />
+                        </div>
+
+                        {/* Admission Date */}
+                        <div className="relative">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">
+                                Admission Date
+                            </label>
+                            <input
+                                type="date"
+                                name="admissionDate"
+                                className={inputClass}
+                                value={formData.admissionDate}
+                                onChange={handleChange}
+                                required
+                                style={{ colorScheme: 'dark' }}
+                            />
+                        </div>
+
+                        {/* Submit */}
+                        <button
+                            type="submit"
+                            className="w-full bg-gold hover:bg-gold-light text-white py-3 rounded-xl font-bold tracking-wide transition-all disabled:opacity-50 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(186,15,22,0.3)]"
+                            disabled={loading}
+                        >
+                            {loading ? (
+                                <>
+                                    <img src="/Buffering.png" alt="" className="w-5 h-5 animate-loader-pulse" aria-hidden="true" />
+                                    Registering...
+                                </>
+                            ) : (
+                                'Register Student'
+                            )}
+                        </button>
+
+                        <p className="text-center text-gray-500 text-sm mt-2">
+                            Already have an ID?{' '}
+                            <Link to="/login" className="text-gold hover:underline font-medium">
+                                Login here
+                            </Link>
+                        </p>
+                    </form>
+
+                    <div className="text-center mt-6 text-gray-600 text-xs border-t border-white/5 pt-5">
+                        Yazh Silambam Academy · <span className="text-gold">Student Portal</span>
                     </div>
-
-                    <div className="login-input-group">
-                        <input
-                            type="date"
-                            name="dob"
-                            className="login-field"
-                            value={formData.dob}
-                            onChange={handleChange}
-                            required
-                            style={{ colorScheme: 'dark' }}
-                        />
-                        <Calendar className="login-field-icon" size={20} />
-                    </div>
-
-                    <div className="login-input-group">
-                        <input
-                            type="date"
-                            name="admissionDate"
-                            className="login-field"
-                            value={formData.admissionDate}
-                            onChange={handleChange}
-                            required
-                            style={{ colorScheme: 'dark' }}
-                        />
-                        <Calendar className="login-field-icon" size={20} />
-                    </div>
-
-                    <button type="submit" className="login-submit-btn" disabled={loading}>
-                        {loading ? (
-                            <span className="inline-loader-wrap">
-                                <img src="/Buffering.png" alt="" className="inline-loader-image" aria-hidden="true" />
-                                Registering...
-                            </span>
-                        ) : (
-                            'Register Student'
-                        )}
-                    </button>
-
-                    <p className="login-footer-text">
-                        Already have an ID? <Link to="/login">Login here</Link>
-                    </p>
-                </form>
-
-                <div className="login-attribution">
-                    Yazh Silambam Academy · <span className="text-gold">Student Portal</span>
                 </div>
             </motion.div>
         </div>

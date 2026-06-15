@@ -1,29 +1,42 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import "./ParallaxFeatureSection.css";
 
 const ParallaxFeatureRow = ({ title, description, imageUrl, reverse }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center start"],
+    offset: ["start end", "end center"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [0, 1]);
-  const clipPath = useTransform(scrollYProgress, [0, 0.7], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
+  const clipPath = useTransform(
+    scrollYProgress,
+    [0, 0.5],
+    ["inset(100% 0 0 0)", "inset(0% 0 0 0)"]
+  );
   const y = useTransform(scrollYProgress, [0, 1], [-50, 0]);
 
   return (
-    <div ref={ref} className={`pfs-row ${reverse ? "pfs-row-reverse" : ""}`}>
-      <motion.div style={{ y }} className="pfs-text-content">
-        <div className="pfs-title">{title}</div>
-        <motion.p style={{ y }} className="pfs-desc">
+    <div
+      ref={ref}
+      className={`min-h-screen flex items-center justify-center gap-16 lg:gap-40 py-16 flex-col md:flex-row text-center md:text-left ${reverse ? "md:flex-row-reverse" : ""
+        }`}
+    >
+      <motion.div style={{ y }} className="flex-1 max-w-sm">
+        <div className="text-4xl md:text-5xl lg:text-6xl font-bold leading-none text-white">
+          {title}
+        </div>
+        <motion.p style={{ y }} className="text-white/70 mt-10 leading-relaxed">
           {description}
         </motion.p>
       </motion.div>
-      <motion.div style={{ opacity, clipPath }} className="pfs-img-container">
-        <img src={imageUrl} className="pfs-img" alt={title} />
+
+      <motion.div style={{ opacity, clipPath }} className="relative flex-shrink-0">
+        <img
+          src={imageUrl}
+          className="w-[280px] h-[280px] md:w-[320px] md:h-[320px] object-cover shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]"
+          alt={title}
+        />
       </motion.div>
     </div>
   );
@@ -31,7 +44,7 @@ const ParallaxFeatureRow = ({ title, description, imageUrl, reverse }) => {
 
 export const ParallaxFeatureList = ({ items = [], startIndex = 0 }) => {
   return (
-    <div className="pfs-list">
+    <div className="flex flex-col px-6 md:px-10">
       {items.map((item, index) => (
         <ParallaxFeatureRow
           key={item.title || index}

@@ -116,9 +116,9 @@ const AchievementsSilkBackground = () => {
     }, []);
 
     return (
-        <div className="achievements-silk-bg" aria-hidden="true">
-            <canvas ref={canvasRef} className="achievements-silk-canvas" />
-            <div className="achievements-silk-overlay"></div>
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+            <canvas ref={canvasRef} className="w-full h-full object-cover opacity-60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-gray-950"></div>
         </div>
     );
 };
@@ -135,7 +135,7 @@ const StudentPhoto = ({ name, photo }) => {
 
     if (imageError || !photo) {
         return (
-            <div className="student-photo-fallback">
+            <div className="w-full h-full bg-gold/15 text-gold flex items-center justify-center font-bold text-sm rounded-full border border-gold/30">
                 {initials}
             </div>
         );
@@ -146,7 +146,7 @@ const StudentPhoto = ({ name, photo }) => {
             src={photo}
             alt={name}
             onError={() => setImageError(true)}
-            className="student-photo"
+            className="w-full h-full object-cover rounded-full"
         />
     );
 };
@@ -235,27 +235,27 @@ const Achievements = () => {
     ];
 
     return (
-        <div className="achievements-page" style={{ position: 'relative' }}>
+        <div className="relative min-h-screen bg-gray-900/90 text-white" style={{ position: 'relative' }}>
 
             <AchievementsSilkBackground />
 
             {/* ── Hero Banner Image ── */}
-            <div className="achievements-hero-banner">
+            <div className="w-full mt-[90px] md:mt-[110px] overflow-hidden relative z-10">
                 <img
                     src="/wall of fame banner.png"
                     alt="Elite Performers"
-                    className="achievements-hero-img"
+                    className="w-full h-auto object-cover"
                 />
             </div>
 
-            <div className="achievements-hero-content">
+            <div className="relative w-full text-center z-10 py-8 md:py-12 px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
                     <motion.h1
-                        className="achievements-hero-title swing-text-reveal"
+                        className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white uppercase tracking-wider mb-3 swing-text-reveal"
                         initial={{ backgroundPosition: '100% 0%' }}
                         animate={{ backgroundPosition: '0% 0%' }}
                         transition={{ duration: 1.4, ease: 'easeOut', delay: 0.2 }}
@@ -263,7 +263,7 @@ const Achievements = () => {
                         Wall of Fame
                     </motion.h1>
                     <motion.p
-                        className="achievements-hero-subtitle"
+                        className="text-base md:text-lg text-gold font-semibold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
                         initial={{ opacity: 0, letterSpacing: '0.4em' }}
                         animate={{ opacity: 1, letterSpacing: '0.05em' }}
                         transition={{ duration: 1.2, ease: 'easeOut', delay: 0.6 }}
@@ -295,16 +295,16 @@ const Achievements = () => {
                             viewport={{ once: true }}
                             className="mt-8 mb-12"
                         >
-                            <div className="mb-6">
-                                <h2 className="achievement-section-title">{section.title}</h2>
+                            <div className="mb-6 relative z-10">
+                                <h2 className="text-2xl md:text-3xl font-bold text-gold">{section.title}</h2>
                                 {section.subtitle && (
-                                    <h3 className="achievement-section-subtitle">{section.subtitle}</h3>
-                                )}
+                                     <h3 className="text-sm md:text-base text-gray-400 font-medium mt-1">{section.subtitle}</h3>
+                                 )}
                             </div>
-                            <div className="glass-panel p-6 overflow-x-auto">
-                                <table className="w-full border-collapse achievements-table">
+                            <div className="glass-panel p-6 overflow-x-auto bg-white/5 backdrop-blur-md rounded-xl">
+                                <table className="w-full border-collapse divide-y divide-gray-700">
                                     <thead>
-                                        <tr className="border-b-2 border-gold/50">
+                                        <tr className="bg-gray-800/30">
                                             <th className="text-left py-4 px-4 text-gold font-bold text-lg">Profile</th>
                                             <th className="text-left py-4 px-4 text-gold font-bold text-lg">Name</th>
                                             <th className="text-left py-4 px-4 text-gold font-bold text-lg">Year</th>
@@ -323,7 +323,7 @@ const Achievements = () => {
                                                 className="border-b border-gray-700/30 hover:bg-white/5 transition-colors"
                                             >
                                                 <td className="py-4 px-4">
-                                                    <div className="achievement-profile-photo">
+                                                    <div className="w-12 h-12 rounded-full overflow-hidden">
                                                         <StudentPhoto name={row.name} photo={row.photo} />
                                                     </div>
                                                 </td>

@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Home, CalendarDays, Trophy, Phone, LogIn,
-  AlignJustify, X
-} from 'lucide-react';
+import { AlignJustify, X } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home',         path: '/',             icon: Home },
-  { label: 'Events',       path: '/events',       icon: CalendarDays },
-  { label: 'Achievements', path: '/achievements', icon: Trophy },
-  { label: 'Contact',      path: '/contact',      icon: Phone },
-  { label: 'Portal Login',  path: '/login',       icon: LogIn },
+  { label: 'Home', path: '/', icon: AlignJustify },
+  { label: 'Events', path: '/events', icon: AlignJustify },
+  { label: 'Achievements', path: '/achievements', icon: AlignJustify },
+  { label: 'Contact', path: '/contact', icon: AlignJustify },
+  { label: 'Portal Login', path: '/login', icon: AlignJustify },
 ];
 
 export default function MobileNavbar() {
@@ -27,38 +24,33 @@ export default function MobileNavbar() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="mobile-navbar-wrapper">
-      {/* Liquid Glass Top Bar */}
-      <nav className="mobile-navbar-bar">
+    <div className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent px-4">
+      <nav className="flex items-center justify-between p-3 glass-panel relative z-10 mt-3">
         {/* Brand */}
-        <Link to="/" className="mobile-nav-brand" onClick={() => setIsOpen(false)}>
-          <img src="/logo.png" alt="Logo" className="mobile-nav-logo" />
-          <span className="mobile-nav-brand-text">
-            <span className="font-tamil">Yazh</span>{' '}
-            <span className="text-gold">Silambam</span>
+        <Link to="/" onClick={() => setIsOpen(false)} className="flex items-center">
+          <img src="/logo.png" alt="Logo" className="h-9 w-auto mr-2" />
+          <span className="font-tamil text-lg font-semibold">
+            <span className="text-gold">Yazh</span> <span>Silambam</span>
           </span>
         </Link>
 
-        {/* Right actions */}
-        <div className="mobile-nav-actions">
-          {/* Bubble toggle */}
-          <motion.button
-            className="mobile-bubble-trigger"
-            onClick={() => setIsOpen(!isOpen)}
-            animate={{ rotate: isOpen ? 90 : 0 }}
-            transition={{ duration: 0.25 }}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={20} /> : <AlignJustify size={20} />}
-          </motion.button>
-        </div>
+        {/* Toggle Button */}
+        <motion.button
+          className="p-2 rounded-full bg-gray-800/50 backdrop-blur-sm"
+          onClick={() => setIsOpen(!isOpen)}
+          animate={{ rotate: isOpen ? 90 : 0 }}
+          transition={{ duration: 0.25 }}
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X size={20} className="text-white" /> : <AlignJustify size={20} className="text-white" />}
+        </motion.button>
       </nav>
 
       {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="mobile-nav-dropdown"
+            className="absolute left-0 right-0 mt-2 bg-black bg-opacity-80 backdrop-blur-lg rounded-b-lg shadow-lg py-2"
             initial={{ opacity: 0, y: -10, scaleY: 0.95 }}
             animate={{ opacity: 1, y: 0, scaleY: 1 }}
             exit={{ opacity: 0, y: -10, scaleY: 0.95 }}
@@ -70,17 +62,17 @@ export default function MobileNavbar() {
               return (
                 <motion.button
                   key={item.path}
-                  className={`mobile-nav-item ${isActive(item.path) ? 'mobile-nav-active' : ''}`}
+                  className={`flex items-center w-full px-4 py-2 text-left text-white hover:bg-white/10 transition ${isActive(item.path) ? 'bg-white/10' : ''}`}
                   onClick={() => handleNav(item.path)}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} className="mr-2" />
                   <span>{item.label}</span>
                   {isActive(item.path) && (
                     <motion.div
-                      className="mobile-nav-active-dot"
+                      className="ml-auto w-2 h-2 bg-gold rounded-full"
                       layoutId="mobile-active-dot"
                     />
                   )}

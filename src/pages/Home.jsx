@@ -34,11 +34,14 @@ const Home = () => {
     }, []);
 
     return (
-        <div className="home-page" style={{ position: 'relative', background: 'transparent' }}>
-            {/* Background Animation */}
+        <div
+            className="home-page overflow-x-hidden min-h-screen"
+            style={{ position: 'relative', background: 'transparent' }}
+        >
+            {/* Background animation */}
             <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.8} speed={0.0005} />
 
-            {/* Cinematic Parallax Hero */}
+            {/* Hero */}
             <div className="cover-hero-sticky">
                 <picture>
                     <source
@@ -53,47 +56,84 @@ const Home = () => {
                     />
                 </picture>
 
-                {/* Central Logo + Text Overlay */}
-                <motion.div
-                    className="hero-logo-overlay"
-                    initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-60%" }}
-                    animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                    transition={{ duration: 1, delay: 0.5 }}
+                <div
                     style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
                         display: 'flex',
-                        flexDirection: 'column',
                         alignItems: 'center',
-                        gap: '0.75rem',
+                        justifyContent: 'center',
+                        zIndex: 10,
+                        pointerEvents: 'none',
                     }}
                 >
-                    <img src="/Yazhlogo.png" alt="Main Logo" className="hero-logo-main" />
-                    <img src="/Yazhsilambam.png" alt="Text Logo" className="hero-logo-text" />
-                </motion.div>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1.1, delay: 0.4, ease: 'easeOut' }}
+                        style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            width: 'min(88vw, 480px)',
+                            gap: 0,
+                        }}
+                    >
+                        <img
+                            src="/Yazhlogo.png"
+                            alt="Main Logo"
+                            style={{
+                                width: '75%',
+                                height: 'auto',
+                                filter: 'drop-shadow(0 0 24px rgba(0,0,0,0.7))',
+                            }}
+                        />
+                        <img
+                            src="/Yazhsilambam.png"
+                            alt="Text Logo"
+                            style={{
+                                width: '100%',
+                                height: 'auto',
+                                marginTop: '-2rem',
+                                filter: 'drop-shadow(0 0 20px rgba(0,0,0,0.8))',
+                            }}
+                        />
+                    </motion.div>
+                </div>
             </div>
 
-            <AboutUsSection />
+            {/* All sections below hero wrapped in a single dark overlay */}
+            <div className="bg-black/55">
+                {/* About */}
+                <AboutUsSection />
 
-            {/* What We Provide */}
-            <section className="bg-dark-overlay pt-20" id="what-we-provide">
-                <div className="container">
-                    <div className="text-center mb-8">
-                        <motion.h2
-                            className="section-title swing-text-reveal"
-                            initial={{ backgroundPosition: "100% 0%" }}
-                            whileInView={{ backgroundPosition: "0% 0%" }}
-                            transition={{ duration: 1.2, ease: "easeOut" }}
-                            viewport={{ once: true, margin: "-50px" }}
-                        >
-                            What We Provide
-                        </motion.h2>
+                {/* What We Provide */}
+                <section className="pt-20" id="what-we-provide">
+                    <div className="container">
+                        <div className="text-center mb-8">
+                            <motion.h2
+                                className="section-title swing-text-reveal"
+                                initial={{ backgroundPosition: '100% 0%' }}
+                                whileInView={{ backgroundPosition: '0% 0%' }}
+                                transition={{ duration: 1.2, ease: 'easeOut' }}
+                                viewport={{ once: true, margin: '-50px' }}
+                            >
+                                What We Provide
+                            </motion.h2>
+                        </div>
                     </div>
-                </div>
-                <ImagesScrollingAnimation />
-            </section>
+                    <ImagesScrollingAnimation />
+                </section>
 
-            <CoachesSection />
+                {/* Coaches */}
+                <CoachesSection />
 
-            <Contact showHero={false} isShow={false} />
+                {/* Contact */}
+                <Contact showHero={false} isShow={false} />
+            </div>
         </div>
     );
 };

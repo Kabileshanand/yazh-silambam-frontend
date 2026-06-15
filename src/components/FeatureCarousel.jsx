@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "../lib/utils";
-import "./FeatureCarousel.css";
 
 const FEATURES = [
   {
@@ -90,14 +89,14 @@ export function FeatureCarousel() {
   };
 
   return (
-    <div className="feature-carousel-container">
-      <div className="feature-carousel-main">
+    <div className="w-full max-w-[1200px] mx-auto my-8 px-4">
+      <div className="relative overflow-hidden rounded-[2.5rem] flex flex-col lg:flex-row min-h-[600px] lg:aspect-video border border-white/8 bg-[#0a0a0a]">
         {/* Sidebar */}
-        <div className="feature-carousel-sidebar">
-          <div className="sidebar-gradient-top" />
-          <div className="sidebar-gradient-bottom" />
+        <div className="w-full lg:w-[40%] min-h-[350px] lg:h-full bg-accent-gold relative z-30 flex flex-col items-center justify-center overflow-hidden p-8 lg:p-0">
+          <div className="absolute left-0 right-0 h-20 z-40 pointer-events-none top-0 bg-gradient-to-b from-accent-gold via-accent-gold/80 to-transparent" />
+          <div className="absolute left-0 right-0 h-20 z-40 pointer-events-none bottom-0 bg-gradient-to-t from-accent-gold via-accent-gold/80 to-transparent" />
           
-          <div className="sidebar-chips-wrapper">
+          <div className="relative w-full h-full flex items-center justify-center z-20">
             {FEATURES.map((feature, index) => {
               const isActive = index === currentIndex;
               const distance = index - currentIndex;
@@ -120,21 +119,23 @@ export function FeatureCarousel() {
                     stiffness: 100,
                     damping: 20,
                   }}
-                  className="sidebar-chip-container"
+                  className="absolute flex items-center justify-center"
                 >
                   <button
                     onClick={() => handleChipClick(index)}
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                     className={cn(
-                      "feature-chip",
-                      isActive ? "active" : ""
+                      "relative flex items-center gap-4 px-6 py-4 rounded-full border bg-transparent text-left transition-all duration-500 ease-out whitespace-nowrap cursor-pointer",
+                      isActive 
+                        ? "bg-white text-accent-gold border-white z-10 shadow-lg" 
+                        : "border-white/15 text-white/60 hover:text-white"
                     )}
                   >
-                    <div className="chip-icon">
+                    <div className="flex items-center justify-center transition-colors duration-500 ease-out text-current">
                       {feature.icon}
                     </div>
-                    <span className="chip-label">
+                    <span className="text-sm font-semibold uppercase tracking-wider">
                       {feature.label}
                     </span>
                   </button>
@@ -145,8 +146,8 @@ export function FeatureCarousel() {
         </div>
 
         {/* Content Area */}
-        <div className="feature-carousel-content">
-          <div className="cards-wrapper">
+        <div className="flex-1 min-h-[500px] lg:h-full bg-white/[0.02] flex items-center justify-center p-16 lg:p-8 overflow-hidden border-t lg:border-t-0 lg:border-l border-white/10">
+          <div className="relative w-[90%] max-w-[600px] aspect-[1.27/1] flex items-center justify-center">
             {FEATURES.map((feature, index) => {
               const status = getCardStatus(index);
               const isActive = status === "active";
@@ -171,14 +172,17 @@ export function FeatureCarousel() {
                     stiffness: 200,
                     damping: 25,
                   }}
-                  className={cn("feature-card", isActive ? "cursor-pointer" : "")}
+                  className={cn(
+                    "absolute inset-0 rounded-[1.5rem] overflow-hidden border border-white/10 bg-black origin-center shadow-[0_30px_60px_rgba(0,0,0,0.6)]",
+                    isActive ? "cursor-pointer" : ""
+                  )}
                 >
                   <img
                     src={feature.image}
                     alt={feature.label}
                     className={cn(
-                      "feature-card-img",
-                      isActive ? "" : "inactive"
+                      "w-full h-full object-contain transition-all duration-700 ease-out",
+                      isActive ? "" : "grayscale blur-[2px] brightness-[0.6]"
                     )}
                   />
                 </motion.div>

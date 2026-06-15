@@ -5,10 +5,14 @@ export default function LoadingScreen() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        // Prevent scrolling while loading
-        const originalStyle = window.getComputedStyle(document.body).overflow;  
-        document.body.style.overflow = 'hidden';
+        if (isLoading) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }, [isLoading]);
 
+    useEffect(() => {
         // Hide loading screen after 2.5 seconds
         const timer = setTimeout(() => {
             setIsLoading(false);
@@ -16,7 +20,7 @@ export default function LoadingScreen() {
 
         return () => {
             clearTimeout(timer);
-            document.body.style.overflow = originalStyle;
+            document.body.style.overflow = '';
         };
     }, []);
 
@@ -24,7 +28,6 @@ export default function LoadingScreen() {
         <AnimatePresence>
             {isLoading && (
                 <motion.div
-                    className="app-loading-overlay"
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: "easeInOut" }}
@@ -37,7 +40,8 @@ export default function LoadingScreen() {
                         display: 'flex',
                         justifyContent: 'center',
                         alignItems: 'center',
-                        zIndex: 99999, // On top of everything
+                        zIndex: 99999,
+                        background: '#000',
                     }}
                 >
                     <motion.img 
@@ -65,3 +69,4 @@ export default function LoadingScreen() {
         </AnimatePresence>
     );
 }
+

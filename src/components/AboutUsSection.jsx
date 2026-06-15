@@ -15,7 +15,6 @@ import {
   Dumbbell
 } from "lucide-react";
 import { motion, useScroll, useTransform, useInView, useSpring } from "framer-motion";
-import "./AboutUsSection.css";
 
 export default function AboutUsSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,7 +61,7 @@ export default function AboutUsSection() {
   const services = [
     {
       icon: <Target className="w-6 h-6" />,
-      secondaryIcon: <Sparkles className="w-4 h-4 about-service-sparkle" />,
+      secondaryIcon: <Sparkles className="w-4 h-4 absolute -top-1 -right-1 text-white opacity-60" />,
       title: "Beginner Training",
       description:
         "Start your Silambam journey with our comprehensive beginner programs. We teach fundamental stick techniques, footwork, and defensive movements that build a strong foundation in this traditional martial art.",
@@ -70,31 +69,15 @@ export default function AboutUsSection() {
     },
     {
       icon: <Star className="w-6 h-6" />,
-      secondaryIcon: <CheckCircle className="w-4 h-4 about-service-sparkle" />,
+      secondaryIcon: <CheckCircle className="w-4 h-4 absolute -top-1 -right-1 text-white opacity-60" />,
       title: "Advanced Techniques",
       description:
         "Master complex combat sequences, advanced spinning techniques, and traditional forms that showcase the beauty and power of Silambam at its highest level.",
       position: "left",
     },
     {
-      icon: <Shield className="w-6 h-6" />,
-      secondaryIcon: <Star className="w-4 h-4 about-service-sparkle" />,
-      title: "Self-Defense",
-      description:
-        "Our practical self-defense training combines ancient Silambam techniques with modern applications, empowering students with confidence and real-world protection skills.",
-      position: "left",
-    },
-    {
-      icon: <Award className="w-6 h-6" />,
-      secondaryIcon: <Sparkles className="w-4 h-4 about-service-sparkle" />,
-      title: "Weapon Mastery",
-      description:
-        "Perfect your skills with traditional Silambam weapons including the staff, sword, and shield. From basic grip techniques to advanced combinations, we guide you through every stage of mastery.",
-      position: "right",
-    },
-    {
       icon: <Dumbbell className="w-6 h-6" />,
-      secondaryIcon: <CheckCircle className="w-4 h-4 about-service-sparkle" />,
+      secondaryIcon: <CheckCircle className="w-4 h-4 absolute -top-1 -right-1 text-white opacity-60" />,
       title: "Physical Conditioning",
       description:
         "Our specialized fitness programs build strength, flexibility, and endurance essential for Silambam practice, ensuring students develop both mind and body discipline.",
@@ -102,7 +85,7 @@ export default function AboutUsSection() {
     },
     {
       icon: <Users className="w-6 h-6" />,
-      secondaryIcon: <Star className="w-4 h-4 about-service-sparkle" />,
+      secondaryIcon: <Star className="w-4 h-4 absolute -top-1 -right-1 text-white opacity-60" />,
       title: "Competition Training",
       description:
         "Prepare for tournaments and demonstrations with our focused competition training. Our expert coaching helps students showcase their skills with precision and confidence.",
@@ -111,29 +94,29 @@ export default function AboutUsSection() {
   ];
 
   const stats = [
-    { icon: <Users />, value: 150, label: "Students Trained", suffix: "+" },
-    { icon: <Target />, value: 40, label: "Girls & Women Trained", suffix: "+" },
-    { icon: <Trophy />, value: 20, label: "Achievers", suffix: "+" },
-    { icon: <TrendingUp />, value: 20, label: "Cultural Performances", suffix: "+" },
+    { icon: <Users className="w-6 h-6" />, value: 150, label: "Students Trained", suffix: "+" },
+    { icon: <Target className="w-6 h-6" />, value: 40, label: "Girls & Women Trained", suffix: "+" },
+    { icon: <Trophy className="w-6 h-6" />, value: 20, label: "Achievers", suffix: "+" },
+    { icon: <TrendingUp className="w-6 h-6" />, value: 20, label: "Cultural Performances", suffix: "+" },
   ];
 
   return (
     <section
       id="about-section"
       ref={sectionRef}
-      className="about-section-container"
+      className="w-full py-24 px-4 bg-transparent text-white overflow-hidden relative z-10"
     >
       {/* Decorative background elements */}
       <motion.div
-        className="about-decor about-decor-1"
+        className="absolute rounded-full pointer-events-none z-0 top-20 left-10 w-64 h-64 bg-red-500/5 blur-[48px]"
         style={{ y: y1, rotate: rotate1 }}
       />
       <motion.div
-        className="about-decor about-decor-2"
+        className="absolute rounded-full pointer-events-none z-0 bottom-20 right-10 w-80 h-80 bg-white/[0.03] blur-[48px]"
         style={{ y: y2, rotate: rotate2 }}
       />
       <motion.div
-        className="about-decor about-decor-3"
+        className="absolute rounded-full pointer-events-none z-0 top-1/2 left-[25%] w-4 h-4 bg-red-500/30"
         animate={{
           y: [0, -15, 0],
           opacity: [0.5, 1, 0.5],
@@ -145,7 +128,7 @@ export default function AboutUsSection() {
         }}
       />
       <motion.div
-        className="about-decor about-decor-4"
+        className="absolute rounded-full pointer-events-none z-0 bottom-1/3 right-[25%] w-6 h-6 bg-white/15"
         animate={{
           y: [0, 20, 0],
           opacity: [0.5, 1, 0.5],
@@ -159,14 +142,14 @@ export default function AboutUsSection() {
       />
 
       <motion.div
-        className="about-content-wrapper"
+        className="max-w-6xl mx-auto relative z-10"
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         variants={containerVariants}
       >
-        <motion.div className="about-header" variants={itemVariants}>
+        <motion.div className="flex flex-col items-center mb-6" variants={itemVariants}>
           <motion.span
-            className="about-subtitle"
+            className="text-accent-gold font-medium mb-2 flex items-center gap-2 tracking-wider uppercase text-sm"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -174,24 +157,24 @@ export default function AboutUsSection() {
             <Zap className="w-4 h-4" />
             DISCOVER OUR LEGACY
           </motion.span>
-          <h2 className="about-title swing-text-reveal">About Us</h2>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light mx-auto mb-4 text-center block w-fit swing-text-reveal">About Us</h2>
           <motion.div
-            className="about-divider"
+            className="h-1 bg-accent-gold rounded-full w-24 mx-auto"
             initial={{ width: 0 }}
             animate={{ width: 96 }}
             transition={{ duration: 1, delay: 0.5 }}
           ></motion.div>
         </motion.div>
 
-        <motion.p className="about-description" variants={itemVariants}>
+        <motion.p className="text-center max-w-2xl mx-auto mb-16 text-white/70 text-lg leading-relaxed" variants={itemVariants}>
           Yazh Silambam Academy is a passionate Silambam academy dedicated to preserving and promoting the ancient Tamil martial art. We are committed to training students in authentic traditional techniques while building discipline, fitness, confidence, and cultural pride.
           With a team of experienced coaches, we offer structured training for kids, youth, women, and adults. Our focus goes beyond just techniques, we aim to shape strong character and responsible individuals through the rich legacy of Silambam.
           Whether you seek self-defense, physical fitness, competitive training, or cultural performance, we welcome you to be part of our growing family.
         </motion.p>
 
-        <div className="about-grid">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {/* Left Column */}
-          <div className="about-column">
+          <div className="flex flex-col gap-16">
             {services
               .filter((service) => service.position === "left")
               .map((service, index) => (
@@ -209,32 +192,36 @@ export default function AboutUsSection() {
           </div>
 
           {/* Center Image */}
-          <div className="about-center-image-container">
-            <motion.div className="about-image-wrapper" variants={itemVariants}>
+          <div className="flex justify-center items-center mb-8 md:mb-0">
+            <motion.div className="relative w-full max-w-xs" variants={itemVariants}>
               <motion.div
-                className="about-image-inner glass-card"
+                className="rounded-full overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.8)] relative aspect-square bg-black border-4 border-accent-gold/30 hover:scale-[1.03] transition-transform duration-300 glass-card"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
                 whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
               >
-                <img
-                  src="/Centreimage.jpeg"
-                  alt="Yazh Silambam Academy training"
-                  className="about-main-img"
-                />
+                <video
+                  className="w-full h-full object-cover block"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                >
+                  <source src="/Centreanimation.mp4" type="video/mp4" />
+                </video>
               </motion.div>
 
               {/* Floating accent elements */}
               <motion.div
-                className="about-accent-1"
+                className="absolute -top-4 -right-8 w-16 h-16 rounded-full bg-red-500/15 -z-10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.9 }}
                 style={{ y: y1 }}
               ></motion.div>
               <motion.div
-                className="about-accent-2"
+                className="absolute -bottom-6 -left-10 w-20 h-20 rounded-full bg-white/8 -z-10"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 1.1 }}
@@ -244,7 +231,7 @@ export default function AboutUsSection() {
           </div>
 
           {/* Right Column */}
-          <div className="about-column">
+          <div className="flex flex-col gap-16">
             {services
               .filter((service) => service.position === "right")
               .map((service, index) => (
@@ -265,7 +252,7 @@ export default function AboutUsSection() {
         {/* Stats Section */}
         <motion.div
           ref={statsRef}
-          className="about-stats-grid"
+          className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8"
           initial="hidden"
           animate={isStatsInView ? "visible" : "hidden"}
           variants={containerVariants}
@@ -290,28 +277,28 @@ export default function AboutUsSection() {
 function ServiceItem({ icon, secondaryIcon, title, description, variants, delay, direction }) {
   return (
     <motion.div
-      className="about-service-item"
+      className="flex flex-col cursor-pointer group"
       variants={variants}
       transition={{ delay }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
       <motion.div
-        className="about-service-header"
+        className="flex items-center gap-3 mb-3"
         initial={{ x: direction === "left" ? -20 : 20, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: delay + 0.2 }}
       >
         <motion.div
-          className="about-service-icon-wrap"
+          className="text-accent-gold bg-accent-gold/10 p-3 rounded-lg transition-colors duration-300 relative group-hover:bg-accent-gold/20"
           whileHover={{ rotate: [0, -10, 10, -5, 0], transition: { duration: 0.5 } }}
         >
           {icon}
           {secondaryIcon}
         </motion.div>
-        <h3 className="about-service-title">{title}</h3>
+        <h3 className="text-xl font-medium text-white transition-colors duration-300 group-hover:text-accent-gold">{title}</h3>
       </motion.div>
       <motion.p
-        className="about-service-desc"
+        className="text-sm text-white/60 leading-relaxed pl-12"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: delay + 0.4 }}
@@ -319,11 +306,11 @@ function ServiceItem({ icon, secondaryIcon, title, description, variants, delay,
         {description}
       </motion.p>
       <motion.div
-        className="about-service-learn-more"
+        className="mt-3 pl-12 flex items-center text-accent-gold text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         initial={{ opacity: 0 }}
         animate={{ opacity: 0 }}
       >
-        <span className="about-service-learn-more-text">
+        <span className="flex items-center gap-1">
           Learn more <ArrowRight className="w-3 h-3" />
         </span>
       </motion.div>
@@ -355,7 +342,7 @@ function StatCounter({ icon, value, label, suffix, delay }) {
 
   return (
     <motion.div
-      className="about-stat-card glass-card"
+      className="p-4 sm:p-6 flex flex-col items-center text-center transition-colors duration-300 hover:bg-white/8 glass-card group"
       variants={{
         hidden: { opacity: 0, y: 20 },
         visible: {
@@ -367,17 +354,18 @@ function StatCounter({ icon, value, label, suffix, delay }) {
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
       <motion.div
-        className="about-stat-icon-wrap"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/5 flex items-center justify-center mb-3 sm:mb-4 text-accent-gold transition-colors duration-300 group-hover:bg-accent-gold/15"
         whileHover={{ rotate: 360, transition: { duration: 0.8 } }}
       >
         {icon}
       </motion.div>
-      <motion.div ref={countRef} className="about-stat-value">
+      <motion.div ref={countRef} className="text-2xl sm:text-3xl font-bold text-white flex items-center">
         <motion.span>{displayValue}</motion.span>
         <span>{suffix}</span>
       </motion.div>
-      <p className="about-stat-label">{label}</p>
-      <motion.div className="about-stat-line" />
+      <p className="text-white/60 text-xs sm:text-sm mt-1">{label}</p>
+      <motion.div className="w-10 h-0.5 bg-accent-gold mt-3 transition-[width] duration-300 group-hover:w-16" />
     </motion.div>
   );
 }
+

@@ -44,36 +44,38 @@ const weapons = [
 
 const WeaponryTraining = () => {
   return (
-    <div className="page-container training-page" style={{ padding: 0, position: 'relative' }}>
+    <div className="relative min-h-screen bg-gray-950 text-white overflow-hidden pb-16" style={{ position: 'relative' }}>
       <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.6} speed={0.0003} />
+      {/* Full-page dark overlay */}
+      <div className="fixed inset-0 bg-black/55 pointer-events-none z-0" />
 
       {/* Sticky floating back button */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="back-home-floating-container"
+        className="fixed top-24 left-16 z-50"
       >
         <Link
           to="/"
           state={{ scrollTo: 'what-we-provide' }}
-          className="back-home-floating-btn"
+          className="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full border border-white/10 transition-all font-semibold backdrop-blur-md"
         >
           <ArrowLeft size={18} />
           <span>Back to Home</span>
         </Link>
       </motion.div>
 
-      <div className="container" style={{ marginTop: '8rem' }}>
-        
+      <div className="max-w-7xl mx-auto px-4 md:px-8" style={{ marginTop: '8rem' }}>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <h1 className="section-title">Weaponry Training</h1>
-          <p className="about-text" style={{ maxWidth: '750px', margin: '2rem auto 0' }}>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white text-center mb-6 tracking-tight">Weaponry Training</h1>
+          <p className="text-white/70 text-center leading-relaxed text-base max-w-2xl mx-auto mt-4">
             Advanced levels introduce <span className="text-gold">traditional weapons</span> beyond the basic
             staff, drawing from Tamil warrior heritage for deeper combat mastery and cultural expression.
           </p>

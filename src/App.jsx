@@ -24,9 +24,13 @@ function App() {
       <LoadingScreen />
       <ScrollToTop />
       <IntroVideo />
-      <div className="app-container">
-        <Navbar />
-        <MobileNavbar />
+      <div className="min-h-screen relative">
+        <div className="hidden md:block">
+          <Navbar />
+        </div>
+        <div className="block md:hidden">
+          <MobileNavbar />
+        </div>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/events" element={<Events />} />

@@ -37,10 +37,10 @@ export default function IntroVideo() {
   useEffect(() => {
     if (status === 'hidden') return undefined;
 
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      // Always restore scrollability
+      document.body.style.overflow = '';
     };
   }, [status]);
 
@@ -59,11 +59,11 @@ export default function IntroVideo() {
 
   return (
     <div
-      className={`intro-video-overlay ${status === 'exiting' ? 'intro-video-overlay--out' : ''}`}
+      className={`fixed inset-0 z-[10000] flex items-center justify-center bg-[#050505] transition-opacity duration-[550ms] ease-out ${status === 'exiting' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       role="presentation"
     >
       <video
-        className="intro-video-el"
+        className="w-full h-full object-cover"
         src={videoSrc}
         poster={poster || undefined}
         autoPlay
@@ -74,7 +74,11 @@ export default function IntroVideo() {
         onError={dismiss}
       />
 
-      <button type="button" className="intro-video-skip" onClick={dismiss}>
+      <button
+        type="button"
+        className="absolute bottom-4 right-4 md:bottom-8 md:right-8 px-4 py-2 rounded-full border border-white/40 bg-black/35 text-white/90 text-[10px] tracking-widest uppercase cursor-pointer backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/60"
+        onClick={dismiss}
+      >
         Skip
       </button>
     </div>

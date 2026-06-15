@@ -15,7 +15,7 @@ export default function CoachesSection() {
   const navigate = useNavigate();
 
   return (
-    <section className="section-padding bg-dark-overlay" id="meet-our-coaches">
+    <section className="py-20 bg-black/55" id="meet-our-coaches">
       <div className="container">
         <div className="text-center mb-16">
           <motion.h2
@@ -29,7 +29,7 @@ export default function CoachesSection() {
           </motion.h2>
         </div>
 
-        <div className="coaches-list flex flex-col gap-8">
+        <div className="flex flex-col gap-8">
           {coaches.map((coach, index) => (
             <TeamMemberCard
               key={coach.id}

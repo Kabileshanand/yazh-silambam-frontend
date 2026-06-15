@@ -62,27 +62,29 @@ const alangara = [
 
 const StickFencing = () => {
   return (
-    <div className="page-container training-page" style={{ padding: 0, position: 'relative' }}>
+    <div className="relative min-h-screen bg-gray-950 text-white overflow-hidden pb-16" style={{ position: 'relative' }}>
       <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.6} speed={0.0003} />
+      {/* Full-page dark overlay */}
+      <div className="fixed inset-0 bg-black/55 pointer-events-none z-0" />
 
       {/* Sticky floating back button */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="back-home-floating-container"
+        className="fixed top-24 left-16 z-50"
       >
         <Link
           to="/"
           state={{ scrollTo: 'what-we-provide' }}
-          className="back-home-floating-btn"
+          className="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full border border-white/10 transition-all font-semibold backdrop-blur-md"
         >
           <ArrowLeft size={18} />
           <span>Back to Home</span>
         </Link>
       </motion.div>
 
-      <div className="container" style={{ marginTop: '8rem' }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-8" style={{ marginTop: '8rem' }}>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -90,8 +92,8 @@ const StickFencing = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <h1 className="section-title">Stick Fencing</h1>
-          <p className="about-text" style={{ maxWidth: '750px', margin: '2rem auto 0' }}>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white text-center mb-6 tracking-tight">Stick Fencing</h1>
+          <p className="text-white/70 text-center leading-relaxed text-base max-w-2xl mx-auto mt-4">
             Stick Fencing is the heart of <span className="text-gold">Silambam</span>, centered on the bamboo
             staff. It builds precision, speed, rhythm, and 360° defense through spinning, striking, and
             sparring forms.
@@ -106,7 +108,7 @@ const StickFencing = () => {
           viewport={{ once: true }}
           className="mb-8 mt-12"
         >
-          <h2 className="achievement-section-title">Silambam Core</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gold relative z-10">Silambam Core</h2>
         </motion.div>
 
         <div style={{ marginTop: '2rem', marginBottom: '4rem' }}>
@@ -119,11 +121,11 @@ const StickFencing = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mb-8 mt-16"
+          className="mb-8 mt-16 text-center"
         >
-          <h2 className="achievement-section-title">Alangara Silambam</h2>
-          <p className="achievement-section-subtitle">Decorative / Performance Silambam</p>
-          <p className="about-text text-center mt-4" style={{ maxWidth: '700px', margin: '1rem auto 0' }}>
+          <h2 className="text-2xl md:text-3xl font-bold text-gold relative z-10">Alangara Silambam</h2>
+          <p className="text-sm text-gray-400 font-medium relative z-10">Decorative / Performance Silambam</p>
+          <p className="text-white/70 text-center leading-relaxed text-base max-w-2xl mx-auto mt-4">
             Alangara Silambam emphasizes aesthetic, flowing displays for events and cultural shows.
           </p>
         </motion.div>
