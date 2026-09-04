@@ -16,12 +16,10 @@ import CoachProfile from './pages/CoachProfile';
 import ScrollToTop from './components/ScrollToTop';
 import IntroVideo from './components/IntroVideo';
 import MobileNavbar from './components/MobileNavbar';
-import LoadingScreen from './components/LoadingScreen';
 
 function App() {
   return (
     <Router>
-      <LoadingScreen />
       <ScrollToTop />
       <IntroVideo />
       <div className="min-h-screen relative">
