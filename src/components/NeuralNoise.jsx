@@ -44,7 +44,7 @@ const NeuralNoise = ({ color = [0.9, 0.2, 0.4], opacity = 0.95, speed = 0.001 })
         vec2 sine_acc = vec2(0.0);
         vec2 res = vec2(0.0);
         float scale = 8.0;
-        for (int j = 0; j < 15; j++) {
+        for (int j = 0; j < 12; j++) {
           uv = rotate(uv, 1.0);
           sine_acc = rotate(sine_acc, 1.0);
           vec2 layer = uv * scale + float(j) + sine_acc - t;
@@ -104,7 +104,7 @@ const NeuralNoise = ({ color = [0.9, 0.2, 0.4], opacity = 0.95, speed = 0.001 })
     const vertexBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-    
+
     const positionLocation = gl.getAttribLocation(program, 'a_position');
     gl.enableVertexAttribArray(positionLocation);
     gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
@@ -136,10 +136,10 @@ const NeuralNoise = ({ color = [0.9, 0.2, 0.4], opacity = 0.95, speed = 0.001 })
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      
+
       gl.uniform1f(uniforms.u_time, time);
       gl.uniform2f(uniforms.u_pointer_position, p.x / window.innerWidth, 1 - p.y / window.innerHeight);
-      
+
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       frameIdRef.current = requestAnimationFrame(render);
     };

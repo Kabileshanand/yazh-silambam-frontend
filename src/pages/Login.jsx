@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { authAPI } from '../api';
-import { User, EyeOff, Eye, AlertCircle } from 'lucide-react';
+import { User, EyeOff, Eye, AlertCircle, Lock } from 'lucide-react';
+import { SmokeyBackground } from '../components/ui/SmokeyBackground';
 
 const GOOGLE_SCRIPT_PORTAL_URL = 'https://script.google.com/macros/s/AKfycbxs9qYo-ZGGq9NW-Y5yKIfnRXJw-e5J4pUpiiLYX885U51as9tWBYgqaVPqr5r29L0r/exec';
 
@@ -50,30 +51,32 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black bg-opacity-70 relative">
-      {/* Background image */}
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/YOUR_BACKGROUND.jpg')" }} />
-      {/* Glass overlay */}
+    <div className="min-h-screen flex items-center justify-center bg-gray-900 relative">
+      <SmokeyBackground className="absolute inset-0" color="#ba0f16" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="glass-card w-full max-w-md mx-auto p-6 z-10"
+        className="w-full max-w-md p-8 bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 shadow-2xl z-10 mx-4"
       >
         {/* Role tabs */}
-        <div className="flex justify-center mb-4 space-x-2">
-          <button
-            className={`px-4 py-2 rounded-t-md ${role === 'student' ? 'bg-primary-maroon text-white' : 'bg-gray-800 text-gray-300'}`}
-            onClick={() => { setRole('student'); setError(''); }}
-          >
-            Student / Parent
-          </button>
-          <button
-            className={`px-4 py-2 rounded-t-md ${role === 'admin' ? 'bg-primary-maroon text-white' : 'bg-gray-800 text-gray-300'}`}
-            onClick={() => { setRole('admin'); setError(''); }}
-          >
-            Admin
-          </button>
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex bg-black/20 backdrop-blur-sm p-1 rounded-full border border-white/10">
+            <button
+              type="button"
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${role === 'student' ? 'bg-[#800020] text-white shadow-lg' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+              onClick={() => { setRole('student'); setError(''); }}
+            >
+              Student / Parent
+            </button>
+            <button
+              type="button"
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${role === 'admin' ? 'bg-[#800020] text-white shadow-lg' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+              onClick={() => { setRole('admin'); setError(''); }}
+            >
+              Admin
+            </button>
+          </div>
         </div>
 
         <div className="text-center mb-4">
@@ -90,33 +93,48 @@ const Login = () => {
           </div>
         )}
 
-        <form className="space-y-4" onSubmit={handleEmailLogin}>
-          <div className="relative">
+        <form className="space-y-6 mt-6" onSubmit={handleEmailLogin}>
+          <div className="relative z-0">
             <input
               type="text"
-              placeholder={role === 'student' ? 'Student ID (e.g., Yazhstudent001)' : 'Admin Access Key'}
-              className="w-full bg-gray-800 bg-opacity-50 text-white rounded-md pl-10 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-maroon"
+              id="floating_email"
+              className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-red-500 peer"
+              placeholder=" "
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+            <label
+              htmlFor="floating_email"
+              className="absolute text-sm text-gray-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-red-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+            >
+              <User className="inline-block mr-2 -mt-1" size={16} />
+              {role === 'student' ? 'Student ID (e.g., Yazhstudent001)' : 'Admin Access Key'}
+            </label>
           </div>
 
-          <div className="relative">
+          <div className="relative z-0">
             <input
               type={showPassword ? 'text' : 'password'}
-              placeholder="Password"
-              className="w-full bg-gray-800 bg-opacity-50 text-white rounded-md pl-10 pr-10 py-2 focus:outline-none focus:ring-2 focus:ring-primary-maroon"
+              id="floating_password"
+              className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-red-500 peer pr-10"
+              placeholder=" "
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            <label
+              htmlFor="floating_password"
+              className="absolute text-sm text-gray-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-red-400 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+            >
+              <Lock className="inline-block mr-2 -mt-1" size={16} />
+              Password
+            </label>
             <div
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-400"
+              className="absolute right-0 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-400 hover:text-white transition"
               onClick={() => setShowPassword(!showPassword)}
             >
-              {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
             </div>
           </div>
 
@@ -149,7 +167,7 @@ const Login = () => {
         </form>
 
         <div className="text-center mt-4 text-gray-400 text-sm">
-          Yazh Silambam Academy · <span className="text-gold">Admin Portal</span>
+          Yazh Silambam Academy · <span className="text-gold">{role === 'admin' ? 'Admin Portal' : 'Student Portal'}</span>
         </div>
       </motion.div>
     </div>

@@ -59,21 +59,8 @@ export const ImagesScrollingAnimation = () => {
   return (
     <div className="relative w-full max-w-[1200px] mx-auto py-4 pb-12">
       <div className="relative w-full flex items-center">
-        {/* Navigation Buttons */}
-        <button
-          className="absolute top-1/2 -translate-y-1/2 w-[54px] h-[54px] rounded-full bg-[#0f0f14]/60 border border-white/10 text-white flex items-center justify-center cursor-pointer transition-all duration-300 z-10 backdrop-blur-md shadow-lg hidden lg:flex hover:bg-accent-gold hover:border-white/20 hover:shadow-[0_0_20px_rgba(235,76,76,0.5)] lg:-left-11 xl:-left-11 left-2"
-          onClick={handlePrev}
-          aria-label="Previous slide"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <button
-          className="absolute top-1/2 -translate-y-1/2 w-[54px] h-[54px] rounded-full bg-[#0f0f14]/60 border border-white/10 text-white flex items-center justify-center cursor-pointer transition-all duration-300 z-10 backdrop-blur-md shadow-lg hidden lg:flex hover:bg-accent-gold hover:border-white/20 hover:shadow-[0_0_20px_rgba(235,76,76,0.5)] lg:-right-11 xl:-right-0 right-10"
-          onClick={handleNext}
-          aria-label="Next slide"
-        >
-          <ChevronRight size={24} />
-        </button>
+        {/* Navigation Buttons Removed */}
+
 
         {/* Scroll Container */}
         <div
@@ -99,7 +86,7 @@ export const ImagesScrollingAnimation = () => {
 
                 {/* Content Section */}
                 <div className="flex-1 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-                  <h3 className="text-3xl md:text-4xl font-bold mb-3 md:mb-5 text-white tracking-tight bg-gradient-to-br from-white via-white to-red-500 bg-clip-text text-transparent">{project.title}</h3>
+                  <h3 className="text-3xl md:text-4xl font-bold mb-3 md:mb-5 text-white tracking-tight">{project.title}</h3>
                   <p className="text-base text-slate-300 leading-relaxed mb-7 md:mb-9 font-normal">{project.description}</p>
 
                   <motion.button

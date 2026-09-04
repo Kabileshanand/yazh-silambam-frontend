@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Instagram, Youtube, ArrowRight } from 'lucide-react';
+import { Instagram, Youtube, ArrowRight, Mail, Phone, User, PenTool, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 import LocationMap from '../components/LocationMap';
+import FireEmbersBackground from '../components/FireEmbersBackground';
 
 const Contact = ({ showHero = true, isShow = true }) => {
     const [submitState, setSubmitState] = useState({ type: '', message: '' });
@@ -36,38 +37,39 @@ const Contact = ({ showHero = true, isShow = true }) => {
     };
 
     return (
-        <div className="relative">
+        <div className="relative min-h-screen bg-black text-white overflow-hidden">
+            
+            {/* ── Unique Fire Embers & Martial Dojo Atmosphere Background ── */}
+            <FireEmbersBackground />
 
             {/* ── SECTION 1: Full-viewport Hero ── */}
             {showHero && (
                 <section
-                    className="relative w-full overflow-hidden flex items-center justify-center"
-                    style={{ minHeight: '100vh' }}
+                    className="relative w-full mt-[65px] sm:mt-0 overflow-hidden flex items-center justify-center z-10 bg-black aspect-[16/10] sm:aspect-[21/9] md:aspect-auto md:min-h-screen"
                 >
                     {/* Background image */}
                     <img
                         src="/contact-bg.jpg"
                         alt="Contact Us"
-                        className="absolute inset-0 w-full h-full object-cover"
+                        className="absolute inset-0 w-full h-full object-contain md:object-cover object-center"
                     />
 
                     {/* Subtle dark overlay */}
                     <div
-                        className="absolute inset-0"
-                        style={{ background: 'rgba(30, 0, 0, 0.45)' }}
+                        className="absolute inset-0 bg-black/40"
                     />
 
                     {/* CONTACT US text */}
                     <motion.h1
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.9, ease: 'easeOut' }}
-                        className="relative z-10 text-center font-black text-white uppercase"
+                        transition={{ duration: 0.8, ease: 'easeOut' }}
+                        className="relative z-10 text-center font-black text-white uppercase px-4"
                         style={{
-                            fontSize: 'clamp(3.5rem, 12vw, 9rem)',
+                            fontSize: 'clamp(2rem, 8vw, 8.5rem)',
                             letterSpacing: '0.05em',
-                            lineHeight: 1,
-                            textShadow: '0 4px 40px rgba(0,0,0,0.5)',
+                            lineHeight: 1.1,
+                            textShadow: '0 4px 35px rgba(0,0,0,0.85)',
                         }}
                     >
                         Contact Us
@@ -76,46 +78,59 @@ const Contact = ({ showHero = true, isShow = true }) => {
             )}
 
             {/* ── SECTION 2: Contact Form ── */}
-            <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
-
+            <section className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
                 {/* Left: Info */}
                 <motion.div
                     initial={{ opacity: 0, x: -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
+                    className="pt-4"
                 >
                     <h1
-                        className="font-extrabold text-white leading-tight mb-6"
-                        style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)' }}
+                        className="font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
+                        style={{ fontSize: 'clamp(2.8rem, 5vw, 4.5rem)' }}
                     >
-                        Let&apos;s build a{' '}
-                        <span style={{ color: '#c0392b' }}>greatest</span>{' '}
-                        team together!
+                        Let's build a<br />
+                        <span className="text-accent-gold">greatest</span> team<br />
+                        together!
                     </h1>
-                    <p className="text-base md:text-lg text-gray-400 mb-10 leading-relaxed max-w-md">
-                        Whether you&apos;re a beginner or advancing your skills, our classes are designed
+                    <p className="text-base md:text-lg text-white/70 mb-12 leading-relaxed max-w-md font-light">
+                        Whether you're a beginner or advancing your skills, our classes are designed
                         to help you grow stronger and more confident with every session.
                     </p>
 
-                    <div className="space-y-6">
-                        <div>
-                            <p className="text-xs uppercase tracking-widest text-gray-500 mb-1">Email</p>
-                            <a
-                                className="text-base font-medium text-white hover:text-red-400 transition-colors"
-                                href="mailto:yazhsilambam2022@gmail.com"
-                            >
-                                yazhsilambam2022@gmail.com
-                            </a>
+                    <div className="space-y-6 mt-12">
+                        {/* Email Block */}
+                        <div className="flex items-center gap-5 p-3.5 rounded-2xl bg-neutral-950/60 border border-white/10 backdrop-blur-md hover:border-accent-gold/40 transition-colors w-fit">
+                            <div className="w-12 h-12 rounded-xl border border-accent-gold/30 bg-accent-gold/15 flex items-center justify-center shrink-0">
+                                <Mail size={20} className="text-accent-gold" />
+                            </div>
+                            <div className="pr-4">
+                                <p className="text-[11px] font-semibold tracking-widest text-white/50 uppercase">Email Us</p>
+                                <a
+                                    className="text-sm sm:text-base font-medium text-white hover:text-accent-gold transition-colors cursor-pointer"
+                                    href="mailto:yazhsilambam2022@gmail.com"
+                                >
+                                    yazhsilambam2022@gmail.com
+                                </a>
+                            </div>
                         </div>
-                        <div>
-                            <p className="text-xs uppercase tracking-widest text-gray-500 mb-1">Phone</p>
-                            <a
-                                className="text-base font-medium text-white hover:text-red-400 transition-colors"
-                                href="tel:+919360282959"
-                            >
-                                +91 93602 82959
-                            </a>
+
+                        {/* Phone Block */}
+                        <div className="flex items-center gap-5 p-3.5 rounded-2xl bg-neutral-950/60 border border-white/10 backdrop-blur-md hover:border-accent-gold/40 transition-colors w-fit">
+                            <div className="w-12 h-12 rounded-xl border border-accent-gold/30 bg-accent-gold/15 flex items-center justify-center shrink-0">
+                                <Phone size={20} className="text-accent-gold" />
+                            </div>
+                            <div className="pr-4">
+                                <p className="text-[11px] font-semibold tracking-widest text-white/50 uppercase">Call / WhatsApp</p>
+                                <a
+                                    className="text-sm sm:text-base font-medium text-white hover:text-accent-gold transition-colors cursor-pointer"
+                                    href="tel:+919360282959"
+                                >
+                                    +91 93602 82959
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </motion.div>
@@ -126,110 +141,129 @@ const Contact = ({ showHero = true, isShow = true }) => {
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, delay: 0.1 }}
                     viewport={{ once: true }}
+                    className="flex flex-col gap-6"
                 >
-                    <form className="space-y-6" onSubmit={handleInquirySubmit}>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="border-b border-gray-600 focus-within:border-red-500 transition-colors">
+                    {/* Form Card */}
+                    <div className="bg-neutral-950/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 lg:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] hover:border-accent-gold/30 transition-all duration-300">
+                        <div className="mb-8">
+                            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">Get in touch</h2>
+                            <div className="w-12 h-1 bg-gradient-to-r from-accent-gold to-accent-gold/30 rounded-full"></div>
+                        </div>
+
+                        <form className="space-y-5" onSubmit={handleInquirySubmit}>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                {/* Name Input */}
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <User size={16} className="text-white/40" />
+                                    </div>
+                                    <input
+                                        type="text"
+                                        name="name"
+                                        placeholder="Name"
+                                        required
+                                        className="w-full bg-neutral-900/80 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-accent-gold focus:ring-1 focus:ring-accent-gold focus:outline-none transition-all"
+                                    />
+                                </div>
+                                {/* Email Input */}
+                                <div className="relative">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <Mail size={16} className="text-white/40" />
+                                    </div>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        placeholder="Email (Optional)"
+                                        className="w-full bg-neutral-900/80 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-accent-gold focus:ring-1 focus:ring-accent-gold focus:outline-none transition-all"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Phone Input */}
+                            <div className="relative">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <Phone size={16} className="text-white/40" />
+                                </div>
                                 <input
-                                    type="text"
-                                    name="name"
-                                    placeholder="Name"
+                                    type="tel"
+                                    name="phone"
+                                    placeholder="Phone Number"
                                     required
-                                    className="w-full pb-3 pt-1 bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none"
+                                    className="w-full bg-neutral-900/80 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-accent-gold focus:ring-1 focus:ring-accent-gold focus:outline-none transition-all"
                                 />
                             </div>
-                            <div className="border-b border-gray-600 focus-within:border-red-500 transition-colors">
-                                <input
-                                    type="email"
-                                    name="email"
-                                    placeholder="Email (Optional)"
-                                    className="w-full pb-3 pt-1 bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none"
+
+                            {/* Message Input */}
+                            <div className="relative">
+                                <div className="absolute top-4 left-0 pl-4 pointer-events-none">
+                                    <PenTool size={16} className="text-white/40" />
+                                </div>
+                                <textarea
+                                    name="message"
+                                    placeholder="Your Message / Program Interest..."
+                                    rows="4"
+                                    required
+                                    className="w-full bg-neutral-900/80 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-accent-gold focus:ring-1 focus:ring-accent-gold focus:outline-none transition-all resize-none"
                                 />
                             </div>
-                        </div>
 
-                        <div className="border-b border-gray-600 focus-within:border-red-500 transition-colors">
-                            <input
-                                type="tel"
-                                name="phone"
-                                placeholder="Phone"
-                                required
-                                className="w-full pb-3 pt-1 bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none"
-                            />
-                        </div>
-
-                        <div className="border-b border-gray-600 focus-within:border-red-500 transition-colors">
-                            <textarea
-                                name="message"
-                                placeholder="Message"
-                                rows="4"
-                                required
-                                className="w-full pb-3 pt-1 bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none resize-none"
-                            />
-                        </div>
-
-                        <div>
-                            <button
-                                type="submit"
-                                disabled={submitState.type === 'loading'}
-                                className="mt-2 px-8 py-3 border border-white text-white text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-black transition-all duration-300 rounded-full disabled:opacity-50"
-                            >
-                                {submitState.type === 'loading' ? 'Sending...' : 'Send Inquiry'}
-                            </button>
-                            {submitState.message && (
-                                <p className={`mt-3 text-sm ${submitState.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
-                                    {submitState.message}
-                                </p>
-                            )}
-                        </div>
-                    </form>
-
-                    {/* Social Cards */}
-                    <div
-                        className="mt-10 grid grid-cols-2 gap-px rounded-2xl overflow-hidden"
-                        style={{ background: 'rgba(255,255,255,0.06)' }}
-                    >
-                        <div className="flex flex-col items-start p-6" style={{ background: 'rgba(20,10,10,0.6)' }}>
-                            <div
-                                className="mb-4 p-3 rounded-xl flex items-center justify-center"
-                                style={{ background: 'rgba(192,57,43,0.15)', border: '1px solid rgba(192,57,43,0.3)' }}
-                            >
-                                <Instagram size={18} style={{ color: '#c0392b' }} />
+                            <div>
+                                <button
+                                    type="submit"
+                                    disabled={submitState.type === 'loading'}
+                                    className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-accent-gold to-primary-maroon text-white text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-[0_0_25px_rgba(186,15,22,0.4)] disabled:opacity-50 cursor-pointer"
+                                >
+                                    <Send size={16} />
+                                    <span>{submitState.type === 'loading' ? 'Sending...' : 'Send Inquiry via WhatsApp'}</span>
+                                </button>
+                                {submitState.message && (
+                                    <p className={`mt-3 text-center text-sm ${submitState.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                                        {submitState.message}
+                                    </p>
+                                )}
                             </div>
-                            <h3 className="text-sm font-bold text-white mb-1">Follow us on Instagram</h3>
-                            <p className="text-xs text-gray-400 mb-3 leading-relaxed">
-                                Stay updated with our latest events and classes.
+                        </form>
+                    </div>
+
+                    {/* Social Cards Container */}
+                    <div className="bg-neutral-950/80 backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                        {/* Instagram */}
+                        <div className="flex-1 p-8 border-b md:border-b-0 md:border-r border-white/10 hover:bg-white/[0.03] transition-colors">
+                            <div className="mb-5 w-12 h-12 rounded-2xl flex items-center justify-center bg-accent-gold/15 border border-accent-gold/30">
+                                <Instagram size={20} className="text-accent-gold" />
+                            </div>
+                            <h3 className="text-sm font-bold text-white mb-1.5">Follow us on Instagram</h3>
+                            <p className="text-xs text-white/60 mb-5 leading-relaxed font-light">
+                                Stay updated with our latest training videos, events, and workshops.
                             </p>
                             <a
                                 href="https://www.instagram.com/yazh_silambam?igsh=MXcwZWsyMWFleHp6dw=="
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs font-medium hover:text-red-400 transition-colors"
-                                style={{ color: '#c0392b' }}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-gold hover:text-red-400 transition-colors cursor-pointer"
                             >
-                                Join our Instagram <ArrowRight size={13} />
+                                <span>Join our Instagram</span>
+                                <ArrowRight size={14} />
                             </a>
                         </div>
 
-                        <div className="flex flex-col items-start p-6" style={{ background: 'rgba(20,10,10,0.6)' }}>
-                            <div
-                                className="mb-4 p-3 rounded-xl flex items-center justify-center"
-                                style={{ background: 'rgba(192,57,43,0.15)', border: '1px solid rgba(192,57,43,0.3)' }}
-                            >
-                                <Youtube size={18} style={{ color: '#c0392b' }} />
+                        {/* YouTube */}
+                        <div className="flex-1 p-8 hover:bg-white/[0.03] transition-colors">
+                            <div className="mb-5 w-12 h-12 rounded-2xl flex items-center justify-center bg-accent-gold/15 border border-accent-gold/30">
+                                <Youtube size={20} className="text-accent-gold" />
                             </div>
-                            <h3 className="text-sm font-bold text-white mb-1">Subscribe us on YouTube</h3>
-                            <p className="text-xs text-gray-400 mb-3 leading-relaxed">
-                                Tutorials, performances, and training — all in one place.
+                            <h3 className="text-sm font-bold text-white mb-1.5">Subscribe on YouTube</h3>
+                            <p className="text-xs text-white/60 mb-5 leading-relaxed font-light">
+                                Watch authentic form tutorials, stick combat demonstrations, and performances.
                             </p>
                             <a
                                 href="https://youtube.com/@yazhsilambam?si=Rnyb8ZEMOC1jhhVL"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs font-medium hover:text-red-400 transition-colors"
-                                style={{ color: '#c0392b' }}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-gold hover:text-red-400 transition-colors cursor-pointer"
                             >
-                                Visit our YouTube <ArrowRight size={13} />
+                                <span>Visit our Channel</span>
+                                <ArrowRight size={14} />
                             </a>
                         </div>
                     </div>
@@ -238,7 +272,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
 
             {/* ── SECTION 3: Since 2021 + Map ── */}
             {isShow && (
-                <section className="relative bg-black overflow-hidden pb-20">
+                <section className="relative z-10 overflow-hidden pb-24">
 
                     {/* SINCE 2021 outlined watermark */}
                     <div
@@ -249,17 +283,17 @@ const Contact = ({ showHero = true, isShow = true }) => {
                             fontWeight: 900,
                             letterSpacing: '0.06em',
                             color: 'transparent',
-                            WebkitTextStroke: '1.5px rgba(255,255,255,0.15)',
+                            WebkitTextStroke: '1.5px rgba(255,255,255,0.08)',
                             lineHeight: 1.1,
-                            paddingTop: '2.5rem',
-                            paddingBottom: '1rem',
+                            paddingTop: '2rem',
+                            paddingBottom: '0.5rem',
                         }}
                     >
                         SINCE 2021
                     </div>
 
                     <motion.h2
-                        className="text-3xl md:text-4xl font-bold text-white text-center mb-3"
+                        className="text-3xl md:text-4xl font-extrabold text-white text-center mb-3"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7 }}
@@ -269,7 +303,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
                     </motion.h2>
 
                     <motion.p
-                        className="text-sm text-gray-400 text-center mb-10"
+                        className="text-sm text-white/60 text-center mb-10 font-light"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
@@ -290,6 +324,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{ textDecoration: 'none', width: '100%', display: 'block' }}
+                            className="cursor-pointer"
                         >
                             <LocationMap
                                 location="Yazh Silambam Academy"

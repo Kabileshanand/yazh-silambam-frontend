@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { ParallaxFeatureList } from '../components/ParallaxFeatureSection';
 import NeuralNoise from '../components/NeuralNoise';
+import { MagicText } from '../components/ui/MagicText';
 
 const techniques = [
   {
@@ -27,7 +27,7 @@ const techniques = [
   },
   {
     title: 'Adi Murai',
-    desc: "Adi Murai )Hitting way) is an ancient Tamil martial art emphasizing precise, lethal strikes to the body's vital points (varmam points). Practitioners train to deliver devastating blows to vulnerable areas such as nerve clusters, joints, and pressure points using fists, elbows, knees, and open-hand techniques. The system incorporates knowledge of human anatomy to maximize damage with minimal effort, making it highly effective for self-defense.",
+    desc: "Adi Murai (Hitting way) is an ancient Tamil martial art emphasizing precise, lethal strikes to the body's vital points (varmam points). Practitioners train to deliver devastating blows to vulnerable areas such as nerve clusters, joints, and pressure points using fists, elbows, knees, and open-hand techniques. The system incorporates knowledge of human anatomy to maximize damage with minimal effort, making it highly effective for self-defense.",
     image: '/images/bare-hand/Adi Murai.jpg',
   },
   {
@@ -39,44 +39,64 @@ const techniques = [
 
 const BareHandTechniques = () => {
   return (
-    <div className="relative min-h-screen bg-gray-950 text-white overflow-hidden pb-16" style={{ position: 'relative' }}>
-      <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.6} speed={0.0003} />
-      {/* Full-page dark overlay */}
-      <div className="fixed inset-0 bg-black/55 pointer-events-none z-0" />
+    <div className="relative min-h-screen text-white overflow-hidden pb-24" style={{ position: 'relative', background: 'transparent' }}>
+      {/* Background canvas */}
+      <NeuralNoise color={[0.9, 0.1, 0.1]} opacity={0.65} speed={0.0005} />
+      
+      {/* Dark overlay for optimal readability */}
+      <div className="fixed inset-0 bg-black/75 backdrop-blur-[1px] pointer-events-none z-0" />
 
-      {/* Sticky floating back button */}
+      {/* Floating Sticky Back to Home Button that travels with scroll */}
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 0, x: -25 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="fixed top-24 left-16 z-50"
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="fixed top-24 left-4 sm:left-6 md:left-10 z-50"
       >
         <Link
           to="/"
           state={{ scrollTo: 'what-we-provide' }}
-          className="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full border border-white/10 transition-all font-semibold backdrop-blur-md"
+          className="inline-flex items-center px-5 py-2.5 bg-neutral-950/85 hover:bg-neutral-900 text-white hover:text-accent-gold rounded-full border border-white/15 hover:border-accent-gold/60 transition-all duration-300 font-medium text-xs sm:text-sm backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] group hover:shadow-[0_8px_24px_rgba(186,15,22,0.35)] hover:scale-105"
         >
-          <ArrowLeft size={18} />
-          <span>Back to Home</span>
+          <span className="tracking-wide">Back to Home</span>
         </Link>
       </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8" style={{ marginTop: '8rem' }}>
+      {/* Hero Section */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-8"
+          className="flex flex-col items-center"
         >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white text-center mb-6 tracking-tight">Bare Hand Techniques</h1>
-          <p className="text-white/70 text-center leading-relaxed text-base max-w-2xl mx-auto mt-4">
-            Bare Hand Techniques <span className="text-gold">(Verum Kai Prayogam)</span> form
-            the foundation of Silambam, building agility, power, and self-defense without weapons. These
-            unarmed methods prepare the body for armed combat and real-world protection.
-          </p>
+          {/* Badge */}
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-accent-gold/15 border border-accent-gold/30 text-accent-gold text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4">
+            <span>Unarmed Combat Mastery</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4">
+            Bare Hand Techniques
+          </h1>
+
+          {/* Gold Accent Divider */}
+          <motion.div
+            className="h-1 bg-accent-gold rounded-full w-24 mx-auto mb-8"
+            initial={{ width: 0 }}
+            animate={{ width: 96 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          />
+
+          <div className="max-w-3xl mx-auto mb-4">
+            <MagicText
+              text="Bare Hand Techniques (Verum Kai Prayogam) form the foundation of Silambam, building agility, explosive power, and self-defense without weapons. These unarmed disciplines prepare the body for armed combat and real-world protection."
+              className="text-white/90 text-lg sm:text-xl lg:text-2xl font-light leading-relaxed"
+            />
+          </div>
         </motion.div>
 
-        <div style={{ marginTop: '2rem' }}>
+        {/* Feature List */}
+        <div className="mt-12 sm:mt-16 text-left">
           <ParallaxFeatureList items={techniques} />
         </div>
       </div>

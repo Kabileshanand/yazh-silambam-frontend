@@ -7,7 +7,7 @@ const ScrollToTop = () => {
     useEffect(() => {
         // Scroll to top immediately
         window.scrollTo(0, 0);
-        
+
         // Also ensure scroll position is set (fixes browser cache issues)
         setTimeout(() => {
             window.scrollTo(0, 0);

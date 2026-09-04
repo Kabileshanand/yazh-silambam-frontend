@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 
-const ADMIN_ACCESS_KEY = 'YAZHADMIN';
-const ADMIN_PASSWORD = 'yazhadmin';
+const ADMIN_ACCESS_KEY = import.meta.env.VITE_ADMIN_ACCESS_KEY;
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
 
 const generateStudentId = async () => {
   const { data } = await supabase.from('students').select('id');
@@ -86,28 +86,50 @@ export const usersAPI = {
 
 export const eventsAPI = {
   getAll: async () => {
-    const { data, error } = await supabase.from('events').select('*').order('date', { ascending: true });
-    if (error) return { data: { success: false } };
+    // Assuming we might not have a date column yet, let's remove the order to be safe
+    // and rely on default ordering or add it back if the table has it.
+    const { data, error } = await supabase.from('events').select('*');
+    if (error) return { data: { success: false, error: error.message } };
     return { data: { success: true, events: data.map(e => ({ ...e, _id: e.id })) } };
   },
 
   create: async (eventData) => {
     const { error } = await supabase.from('events').insert([eventData]);
-    if (error) return { data: { success: false } };
+    if (error) return { data: { success: false, error: error.message } };
     return { data: { success: true } };
   },
 
   update: async (id, updates) => {
     const { _id, ...rest } = updates;
     const { error } = await supabase.from('events').update(rest).eq('id', id);
-    if (error) return { data: { success: false } };
+    if (error) return { data: { success: false, error: error.message } };
     return { data: { success: true } };
   },
 
   delete: async (id) => {
     const { error } = await supabase.from('events').delete().eq('id', id);
-    if (error) return { data: { success: false } };
+    if (error) return { data: { success: false, error: error.message } };
     return { data: { success: true } };
+  },
+  
+  uploadImage: async (file) => {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${Math.random()}.${fileExt}`;
+    const filePath = `${fileName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('event-images')
+      .upload(filePath, file);
+
+    if (uploadError) {
+      return { data: { success: false, error: uploadError.message } };
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('event-images')
+      .getPublicUrl(filePath);
+
+    return { data: { success: true, imageUrl: publicUrl } };
   }
 };
 

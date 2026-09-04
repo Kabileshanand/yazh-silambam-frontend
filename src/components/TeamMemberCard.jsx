@@ -83,7 +83,7 @@ export default function TeamMemberCard({
               <ArrowRight
                 size={22}
                 className={cn(
-                  'transition-all duration-300 text-white/60 group-hover/cta:text-white', 
+                  'transition-all duration-300 text-white/60 group-hover/cta:text-white',
                   isPositionRight ? 'rotate-360 group-hover/cta:rotate-[315deg]' : 'rotate-180 group-hover/cta:rotate-[135deg]'
                 )}
               />

@@ -15,6 +15,7 @@ import {
   Dumbbell
 } from "lucide-react";
 import { motion, useScroll, useTransform, useInView, useSpring } from "framer-motion";
+import { MagicText } from "./ui/MagicText";
 
 export default function AboutUsSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -149,15 +150,16 @@ export default function AboutUsSection() {
       >
         <motion.div className="flex flex-col items-center mb-6" variants={itemVariants}>
           <motion.span
-            className="text-accent-gold font-medium mb-2 flex items-center gap-2 tracking-wider uppercase text-sm"
+            className="text-accent-gold font-medium mb-2 flex items-center tracking-wider uppercase text-sm"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Zap className="w-4 h-4" />
             DISCOVER OUR LEGACY
           </motion.span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light mx-auto mb-4 text-center block w-fit swing-text-reveal">About Us</h2>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mx-auto mb-4 text-center block w-fit tracking-tight text-white">
+            About <span className="text-accent-gold">Us</span>
+          </h2>
           <motion.div
             className="h-1 bg-accent-gold rounded-full w-24 mx-auto"
             initial={{ width: 0 }}
@@ -166,11 +168,12 @@ export default function AboutUsSection() {
           ></motion.div>
         </motion.div>
 
-        <motion.p className="text-center max-w-2xl mx-auto mb-16 text-white/70 text-lg leading-relaxed" variants={itemVariants}>
-          Yazh Silambam Academy is a passionate Silambam academy dedicated to preserving and promoting the ancient Tamil martial art. We are committed to training students in authentic traditional techniques while building discipline, fitness, confidence, and cultural pride.
-          With a team of experienced coaches, we offer structured training for kids, youth, women, and adults. Our focus goes beyond just techniques, we aim to shape strong character and responsible individuals through the rich legacy of Silambam.
-          Whether you seek self-defense, physical fitness, competitive training, or cultural performance, we welcome you to be part of our growing family.
-        </motion.p>
+        <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-16 text-center">
+          <MagicText 
+            text="Yazh Silambam Academy is a passionate Silambam academy dedicated to preserving and promoting the ancient Tamil martial art. We are committed to training students in authentic traditional techniques while building discipline, fitness, confidence, and cultural pride. With a team of experienced coaches, we offer structured training for kids, youth, women, and adults. Our focus goes beyond just techniques, we aim to shape strong character and responsible individuals through the rich legacy of Silambam. Whether you seek self-defense, physical fitness, competitive training, or cultural performance, we welcome you to be part of our growing family."
+            className="text-white/90 text-lg md:text-xl lg:text-2xl font-light leading-relaxed"
+          />
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {/* Left Column */}

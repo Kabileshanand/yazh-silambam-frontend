@@ -33,6 +33,16 @@ const Home = () => {
         return () => mql.removeEventListener('change', update);
     }, []);
 
+    // ── Independent Position Controls ──
+    // You can adjust the Logo and Text independently for Desktop and Mobile:
+    const logoPosition = isMobile
+        ? { top: '50%', left: '50%', width: 'min(70vw, 310px)' }
+        : { top: '50%', left: '50%', width: '330px' };
+
+    const textPosition = isMobile
+        ? { top: '74%', left: '50%', width: 'min(88vw, 440px)' }
+        : { top: '76%', left: '50%', width: '480px' };
+
     return (
         <div
             className="home-page overflow-x-hidden min-h-screen"
@@ -56,57 +66,88 @@ const Home = () => {
                     />
                 </picture>
 
+                {/* Subtle bottom gradient fade to soften edge without darkening pillars */}
+                <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 md:h-36 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none z-10" />
+
+                {/* ── 1. EMBLEM LOGO (Independent Position) ── */}
                 <div
                     style={{
                         position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
+                        top: logoPosition.top,
+                        left: logoPosition.left,
+                        transform: 'translate(-50%, -50%)',
                         zIndex: 10,
                         pointerEvents: 'none',
                     }}
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.85 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1.1, delay: 0.4, ease: 'easeOut' }}
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            width: 'min(88vw, 480px)',
-                            gap: 0,
-                        }}
+                        initial={{ opacity: 0, scale: 0.85, y: 30 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        transition={{ duration: 1.2, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
                     >
-                        <img
-                            src="/Yazhlogo.png"
-                            alt="Main Logo"
-                            style={{
-                                width: '75%',
-                                height: 'auto',
-                                filter: 'drop-shadow(0 0 24px rgba(0,0,0,0.7))',
+                        <motion.div
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{
+                                duration: 5,
+                                ease: "easeInOut",
+                                repeat: Infinity,
+                                delay: 1.5,
                             }}
-                        />
-                        <img
-                            src="/Yazhsilambam.png"
-                            alt="Text Logo"
-                            style={{
-                                width: '100%',
-                                height: 'auto',
-                                marginTop: '-2rem',
-                                filter: 'drop-shadow(0 0 20px rgba(0,0,0,0.8))',
+                        >
+                            <img
+                                src="/Yazhlogo.png"
+                                alt="Main Logo"
+                                style={{
+                                    width: logoPosition.width,
+                                    height: 'auto',
+                                    filter: 'drop-shadow(0 0 28px rgba(0,0,0,0.85))',
+                                }}
+                            />
+                        </motion.div>
+                    </motion.div>
+                </div>
+
+                {/* ── 2. TEXT LOGO (Independent Position) ── */}
+                <div
+                    style={{
+                        position: 'absolute',
+                        top: textPosition.top,
+                        left: textPosition.left,
+                        transform: 'translate(-50%, -50%)',
+                        zIndex: 10,
+                        pointerEvents: 'none',
+                    }}
+                >
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1.2, delay: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+                    >
+                        <motion.div
+                            animate={{ y: [0, -8, 0] }}
+                            transition={{
+                                duration: 5,
+                                ease: "easeInOut",
+                                repeat: Infinity,
+                                delay: 1.7,
                             }}
-                        />
+                        >
+                            <img
+                                src="/Yazhsilambam.png"
+                                alt="Text Logo"
+                                style={{
+                                    width: textPosition.width,
+                                    height: 'auto',
+                                    filter: 'drop-shadow(0 0 24px rgba(0,0,0,0.9))',
+                                }}
+                            />
+                        </motion.div>
                     </motion.div>
                 </div>
             </div>
 
             {/* All sections below hero wrapped in a single dark overlay */}
-            <div className="bg-black/55">
+            <div className="bg-black/80">
                 {/* About */}
                 <AboutUsSection />
 
@@ -115,14 +156,15 @@ const Home = () => {
                     <div className="container">
                         <div className="text-center mb-8">
                             <motion.h2
-                                className="section-title swing-text-reveal"
-                                initial={{ backgroundPosition: '100% 0%' }}
-                                whileInView={{ backgroundPosition: '0% 0%' }}
-                                transition={{ duration: 1.2, ease: 'easeOut' }}
-                                viewport={{ once: true, margin: '-50px' }}
+                                className="section-title"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6 }}
+                                viewport={{ once: true }}
                             >
-                                What We Provide
+                                What We <span className="text-accent-gold">Provide</span>
                             </motion.h2>
+                            <div className="w-16 h-1 bg-gradient-to-r from-accent-gold to-accent-gold/30 rounded-full mx-auto mt-2" />
                         </div>
                     </div>
                     <ImagesScrollingAnimation />

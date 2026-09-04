@@ -15,18 +15,19 @@ export default function CoachesSection() {
   const navigate = useNavigate();
 
   return (
-    <section className="py-20 bg-black/55" id="meet-our-coaches">
+    <section className="py-20" id="meet-our-coaches">
       <div className="container">
         <div className="text-center mb-16">
           <motion.h2
-            className="section-title swing-text-reveal"
-            initial={{ backgroundPosition: "100% 0%" }}
-            whileInView={{ backgroundPosition: "0% 0%" }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="section-title"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            Meet Our Coaches
+            Meet Our <span className="text-accent-gold">Coaches</span>
           </motion.h2>
+          <div className="w-16 h-1 bg-gradient-to-r from-accent-gold to-accent-gold/30 rounded-full mx-auto mt-2" />
         </div>
 
         <div className="flex flex-col gap-8">
