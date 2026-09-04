@@ -13,10 +13,10 @@ export default function LoadingScreen() {
     }, [isLoading]);
 
     useEffect(() => {
-        // Hide loading screen after 2.5 seconds
+        // Fast, smooth initial entrance (1s max)
         const timer = setTimeout(() => {
             setIsLoading(false);
-        }, 2500); 
+        }, 1000); 
 
         return () => {
             clearTimeout(timer);
@@ -30,7 +30,7 @@ export default function LoadingScreen() {
                 <motion.div
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
                     style={{
                         position: 'fixed',
                         top: 0,
@@ -38,32 +38,37 @@ export default function LoadingScreen() {
                         width: '100vw',
                         height: '100vh',
                         display: 'flex',
+                        flexDirection: 'column',
                         justifyContent: 'center',
                         alignItems: 'center',
                         zIndex: 99999,
-                        background: '#000',
+                        background: '#0a0a0a',
                     }}
                 >
-                    <motion.img 
-                        src="/Buffering.png" 
-                        alt="Loading..." 
-                        initial={{ scale: 0.9, opacity: 0.6 }}
-                        animate={{ 
-                            scale: [0.9, 1.1, 0.9],
-                            opacity: [0.6, 1, 0.6]
-                        }}
+                    <motion.div
+                        initial={{ scale: 0.85, opacity: 0 }}
+                        animate={{ scale: [0.95, 1.05, 0.95], opacity: 1 }}
                         transition={{
-                            duration: 1.5,
+                            duration: 1.2,
                             repeat: Infinity,
                             ease: "easeInOut"
                         }}
-                        style={{
-                            width: 'min(100px, 25vw)',
-                            height: 'auto',
-                            objectFit: 'contain',
-                            filter: 'drop-shadow(0 0 12px #ff0000)'
-                        }}
-                    />
+                        className="relative flex items-center justify-center"
+                    >
+                        {/* Glowing backdrop pulse */}
+                        <div className="absolute w-24 h-24 rounded-full bg-red-600/30 blur-xl animate-pulse" />
+                        
+                        <img 
+                            src="/Buffering.png" 
+                            alt="Loading..." 
+                            style={{
+                                width: 'min(90px, 22vw)',
+                                height: 'auto',
+                                objectFit: 'contain',
+                                filter: 'drop-shadow(0 0 16px rgba(186,15,22,0.8))'
+                            }}
+                        />
+                    </motion.div>
                 </motion.div>
             )}
         </AnimatePresence>
