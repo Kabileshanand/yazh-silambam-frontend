@@ -5,7 +5,8 @@ import Home from './pages/Home';
 import Events from './pages/Events';
 import Achievements from './pages/Achievements';
 import Contact from './pages/Contact';
-import Login from './pages/Login';
+// Portal login is handled by the external Google Apps Script deployment.
+// import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Signup from './pages/Signup';
 import BareHandTechniques from './pages/BareHandTechniques';
@@ -34,7 +35,7 @@ function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<Login />} />
+          {/* <Route path="/login" element={<Login />} /> */}
           <Route path="/signup" element={<Signup />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/bare-hand-techniques" element={<BareHandTechniques />} />

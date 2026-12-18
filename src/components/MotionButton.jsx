@@ -5,15 +5,19 @@ import { useNavigate } from 'react-router-dom';
 
 const MotionButton = ({ label, className, to }) => {
   const navigate = useNavigate();
+  const isExternal = to?.startsWith('http');
 
-  return (
-    <button
-      onClick={() => to && navigate(to)}
-      className={cn(
-        'motion-btn-container group',
-        className
-      )}
-    >
+  const handleClick = () => {
+    if (!to) return;
+    if (isExternal) {
+      window.location.assign(to);
+    } else {
+      navigate(to);
+    }
+  };
+
+  const buttonContent = (
+    <>
       <span className="motion-btn-circle" aria-hidden="true"></span>
       <div className="motion-btn-icon">
         <ArrowRight size={20} />
@@ -21,6 +25,29 @@ const MotionButton = ({ label, className, to }) => {
       <span className="motion-btn-text">
         {label}
       </span>
+    </>
+  );
+
+  if (isExternal) {
+    return (
+      <a
+        href={to}
+        className={cn('motion-btn-container group', className)}
+      >
+        {buttonContent}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      onClick={handleClick}
+      className={cn(
+        'motion-btn-container group',
+        className
+      )}
+    >
+      {buttonContent}
     </button>
   );
 };

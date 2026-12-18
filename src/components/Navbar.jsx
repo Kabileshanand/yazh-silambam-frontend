@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AlignJustify, X } from 'lucide-react';
 import MotionButton from './MotionButton';
 import MobileMenu from './MobileMenu';
+import { PORTAL_LOGIN_URL } from '../constants';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,7 +82,7 @@ const Navbar = () => {
         <div className="navbar-actions">
           <MotionButton
             label="Portal Login"
-            to="/login"
+            to={PORTAL_LOGIN_URL}
             className="hidden md:flex flex-shrink-0"
           />
         </div>

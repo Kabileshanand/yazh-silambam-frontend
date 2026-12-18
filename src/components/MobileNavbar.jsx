@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlignJustify, X } from 'lucide-react';
+import { PORTAL_LOGIN_URL } from '../constants';
 
 const navItems = [
   { label: 'Home', path: '/', icon: AlignJustify },
   { label: 'Events', path: '/events', icon: AlignJustify },
   { label: 'Achievements', path: '/achievements', icon: AlignJustify },
   { label: 'Contact', path: '/contact', icon: AlignJustify },
-  { label: 'Portal Login', path: '/login', icon: AlignJustify },
+  { label: 'Portal Login', path: PORTAL_LOGIN_URL, icon: AlignJustify },
 ];
 
 export default function MobileNavbar() {
@@ -17,7 +18,11 @@ export default function MobileNavbar() {
   const navigate = useNavigate();
 
   const handleNav = (path) => {
-    navigate(path);
+    if (path.startsWith('http')) {
+      window.location.assign(path);
+    } else {
+      navigate(path);
+    }
     setIsOpen(false);
   };
 
