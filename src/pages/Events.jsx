@@ -131,14 +131,14 @@ const Events = () => {
       </section>
 
       {/* ── Section 2: Narrative Scroll Text ── */}
-      <section className="py-20 md:py-28 px-6 relative z-10">
-        <div className="max-w-5xl mx-auto text-center">
+      <section className="pt-20 md:pt-28 pb-6 md:pb-8 px-6 relative z-10">
+        <div className="max-w-6xl mx-auto px-2 sm:px-4 text-center">
           <MagicText
             text="At Yazh Silambam Academy, we don't just train students. We bring the ancient Tamil martial art of Silambam alive on stage, in temples, and within prestigious school campuses. Over the years, our students have proudly represented our academy at major venues, captivating audiences with powerful performances that blend tradition, discipline, and excellence."
-            className="text-white/90 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light leading-relaxed mb-8"
+            className="text-white/90 text-base md:text-lg lg:text-xl font-light leading-relaxed mb-8"
           />
           <motion.p
-            className="text-white/60 text-base sm:text-lg italic mt-10 font-medium"
+            className="text-white/60 text-base sm:text-lg italic mt-4 font-medium"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -150,7 +150,7 @@ const Events = () => {
       </section>
 
       {/* ── Section 3: Interactive Events Showcase ── */}
-      <section className="relative z-10 pt-4 pb-16">
+      <section className="relative z-10 pt-0 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <motion.div

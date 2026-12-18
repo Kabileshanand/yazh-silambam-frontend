@@ -83,6 +83,19 @@ const achievementSections = [
         subtitle: "Sports & Games Achievements",
         groups: [
             {
+                year: "2026 - 2027",
+                items: [
+                    { name: "R Indirajith", category: "Under 14", result: "1st Place" },
+                    { name: "S Abirakshaya", category: "Under 14", result: "2nd Place" },
+                    { name: "S Sri Dharshini", category: "Under 19", result: "2nd Place" },
+                    { name: "R Devendran", category: "Under 17", result: "1st Place" },
+                    { name: "B Aradhana", category: "Under 14", result: "2nd Place (Zonal)" },
+                    { name: "V Vivitha", category: "Under 19", result: "3rd Place (Zonal)" },
+                    { name: "S R Mithrasri", category: "Under 14", result: "3rd Place (Zonal)" },
+
+                ]
+            },
+            {
                 year: "2025 - 2026",
                 items: [
                     { name: "S Abirakshaya", category: "Under 14", result: "2nd Place" },
@@ -113,6 +126,13 @@ const achievementSections = [
         title: "Salem Sahodaya Sports & Games Championship",
         subtitle: "District Level Competitions",
         groups: [
+            {
+                year: "2026 - 2027",
+                items: [
+                    { name: "B Dharnesh", category: "Under 17", result: "1st Place" },
+                    { name: "A T Vishvanth", category: "Under 17", result: "1st Place" }
+                ]
+            },
             {
                 year: "2025 - 2026",
                 items: [

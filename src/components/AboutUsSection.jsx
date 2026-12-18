@@ -95,10 +95,10 @@ export default function AboutUsSection() {
   ];
 
   const stats = [
-    { icon: <Users className="w-6 h-6" />, value: 150, label: "Students Trained", suffix: "+" },
-    { icon: <Target className="w-6 h-6" />, value: 40, label: "Girls & Women Trained", suffix: "+" },
-    { icon: <Trophy className="w-6 h-6" />, value: 20, label: "Achievers", suffix: "+" },
-    { icon: <TrendingUp className="w-6 h-6" />, value: 20, label: "Cultural Performances", suffix: "+" },
+    { icon: <Users className="w-6 h-6" />, value: 200, label: "Students Trained", suffix: "+" },
+    { icon: <Target className="w-6 h-6" />, value: 50, label: "Girls & Women Trained", suffix: "+" },
+    { icon: <Trophy className="w-6 h-6" />, value: 30, label: "Achievers", suffix: "+" },
+    { icon: <TrendingUp className="w-6 h-6" />, value: 25, label: "Cultural Performances", suffix: "+" },
   ];
 
   return (
@@ -168,10 +168,10 @@ export default function AboutUsSection() {
           ></motion.div>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-16 text-center">
+        <motion.div variants={itemVariants} className="max-w-6xl mx-auto mb-16 text-center px-2 sm:px-4">
           <MagicText 
             text="Yazh Silambam Academy is a passionate Silambam academy dedicated to preserving and promoting the ancient Tamil martial art. We are committed to training students in authentic traditional techniques while building discipline, fitness, confidence, and cultural pride. With a team of experienced coaches, we offer structured training for kids, youth, women, and adults. Our focus goes beyond just techniques, we aim to shape strong character and responsible individuals through the rich legacy of Silambam. Whether you seek self-defense, physical fitness, competitive training, or cultural performance, we welcome you to be part of our growing family."
-            className="text-white/90 text-lg md:text-xl lg:text-2xl font-light leading-relaxed"
+            className="text-white/90 text-base md:text-lg lg:text-xl font-light leading-relaxed"
           />
         </motion.div>
 
@@ -371,4 +371,3 @@ function StatCounter({ icon, value, label, suffix, delay }) {
     </motion.div>
   );
 }
-

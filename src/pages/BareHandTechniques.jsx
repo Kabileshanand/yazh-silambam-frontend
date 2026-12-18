@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ParallaxFeatureList } from '../components/ParallaxFeatureSection';
 import NeuralNoise from '../components/NeuralNoise';
@@ -99,6 +100,28 @@ const BareHandTechniques = () => {
         <div className="mt-12 sm:mt-16 text-left">
           <ParallaxFeatureList items={techniques} />
         </div>
+
+        {/* Next page navigation */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6 }}
+          className="mt-12 flex justify-center"
+        >
+          <Link
+            to="/stick-fencing"
+            aria-label="Go to Stick Fencing"
+            className="group inline-flex items-center gap-3 rounded-full border border-accent-gold/50 bg-neutral-950/80 px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-accent-gold hover:bg-accent-gold/15 hover:text-accent-gold"
+          >
+            <span>Next: Stick Fencing</span>
+            <ArrowRight
+              size={20}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+        </motion.div>
       </div>
     </div>
   );
