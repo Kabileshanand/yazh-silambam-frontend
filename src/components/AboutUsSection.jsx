@@ -172,6 +172,7 @@ export default function AboutUsSection() {
           <MagicText 
             text="Yazh Silambam Academy is a passionate Silambam academy dedicated to preserving and promoting the ancient Tamil martial art. We are committed to training students in authentic traditional techniques while building discipline, fitness, confidence, and cultural pride. With a team of experienced coaches, we offer structured training for kids, youth, women, and adults. Our focus goes beyond just techniques, we aim to shape strong character and responsible individuals through the rich legacy of Silambam. Whether you seek self-defense, physical fitness, competitive training, or cultural performance, we welcome you to be part of our growing family."
             className="text-white/90 text-base md:text-lg lg:text-xl font-light leading-relaxed"
+            offset={["start 0.72", "start 0.38"]}
           />
         </motion.div>
 

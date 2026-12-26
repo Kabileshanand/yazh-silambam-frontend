@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { eventsAPI } from "../api";
 
 const DEFAULT_PHOTOS = [
@@ -147,7 +147,7 @@ export default function ExpandableGallery() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
                 
-                {/* Photo Preview with Expand Icon */}
+                {/* Photo Preview */}
                 <div className="lg:col-span-7 relative group">
                   <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border-2 border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.9)] group-hover:border-accent-gold/50 transition-all duration-500 bg-black">
                     <AnimatePresence mode="wait">
@@ -165,15 +165,6 @@ export default function ExpandableGallery() {
 
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 pointer-events-none" />
-
-                    {/* Expand Lightbox Button */}
-                    <button
-                      onClick={() => setLightboxPhoto(currentPhoto)}
-                      className="absolute bottom-4 right-4 p-3 rounded-full bg-black/70 hover:bg-accent-gold text-white border border-white/20 transition-all duration-300 backdrop-blur-md opacity-90 group-hover:opacity-100 group-hover:scale-110 shadow-lg cursor-pointer"
-                      title="View Fullscreen"
-                    >
-                      <Maximize2 className="w-4 h-4" />
-                    </button>
 
                     {/* Index Counter Pill */}
                     <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-white/90 text-xs font-mono font-medium backdrop-blur-md">
@@ -319,9 +310,6 @@ export default function ExpandableGallery() {
                       {photo.category}
                     </div>
 
-                    <div className="absolute bottom-3 right-3 p-2 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-md">
-                      <Maximize2 className="w-4 h-4" />
-                    </div>
                   </div>
 
                   {/* Content */}

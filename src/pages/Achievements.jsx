@@ -7,6 +7,7 @@ const normalizeName = (value) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const studentPhotoMap = {
+    [normalizeName('R Indirajith')]: '/Students%20Profile/R.%20Indirajith.jpg',
     [normalizeName('K P Tharrun Durai')]: '/Students%20Profile/K.P.%20Tharrun%20Durai.jpg',
     [normalizeName('A T Vishvanth')]: '/Students%20Profile/A.T.Vishvanth.jpg',
     [normalizeName('B Aradhana')]: '/Students%20Profile/B.Aradhana.jpg',

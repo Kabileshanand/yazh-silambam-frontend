@@ -36,12 +36,12 @@ const Home = () => {
     // ── Independent Position Controls ──
     // You can adjust the Logo and Text independently for Desktop and Mobile:
     const logoPosition = isMobile
-        ? { top: '50%', left: '50%', width: 'min(70vw, 310px)' }
-        : { top: '50%', left: '50%', width: '330px' };
+    ? { top: '48.5%', left: '50%', width: 'min(70vw, 310px)' }
+    : { top: '47%', left: '50.4%', width: '330px' };
 
-    const textPosition = isMobile
-        ? { top: '74%', left: '50%', width: 'min(88vw, 440px)' }
-        : { top: '76%', left: '50%', width: '480px' };
+const textPosition = isMobile
+    ? { top: '72.5%', left: '50%', width: 'min(88vw, 440px)' }
+    : { top: '73%', left: '50.4%', width: '480px' };
 
     return (
         <div
