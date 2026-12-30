@@ -2,24 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import NeuralNoise from '../components/NeuralNoise';
-
-const programs = [
-  {
-    level: 'Beginner',
-    description: 'Foundational stances, grips, footwork and basic stick rotations',
-    courses: ['Suvadu Murai', 'Guru Vanakkam', 'Basic Stick Handling', 'Foundation Conditioning'],
-  },
-  {
-    level: 'Intermediate',
-    description: 'Dynamic combinations, rhythm drills and controlled sparring forms',
-    courses: ['Kutthu Varisai', 'Nadu Kambu Varisai', 'Pidi Murai'],
-  },
-  {
-    level: 'Expert',
-    description: 'Master-level weaponry, advanced sequences and lineage techniques',
-    courses: ['Advanced Weaponry', 'Thee Silambam'],
-  },
-];
+import { programs } from '../data/programs';
 
 const TrainingPrograms = () => {
   const { courseType } = useParams();
@@ -76,19 +59,26 @@ const TrainingPrograms = () => {
               <div className={`mt-7 grid gap-5 ${program.courses.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : program.courses.length === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
                 {program.courses.map((course, courseIndex) => (
                   <motion.article
-                    key={course}
+                    key={course.name}
                     whileHover={{ y: -5 }}
                     transition={{ duration: 0.2 }}
-                    className="group relative min-h-56 rounded-2xl border border-white/10 bg-neutral-950/80 p-6 shadow-[0_15px_45px_rgba(0,0,0,0.35)] transition-colors hover:border-accent-gold/60"
+                    className="group relative flex min-h-[360px] flex-col rounded-2xl border border-white/10 bg-neutral-950/80 p-6 shadow-[0_15px_45px_rgba(0,0,0,0.35)] transition-colors hover:border-accent-gold/60"
                   >
+                    <div className="-mx-2 -mt-2 mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#f5f0e5]">
+                      <img
+                        src={course.image}
+                        alt={`${course.name} program`}
+                        className="h-36 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/45">{program.level}</span>
                     <span className="absolute right-5 top-5 rounded-lg bg-accent-gold px-3 py-1.5 text-xs font-bold text-white">
                       #{courseIndex + 1}
                     </span>
-                    <h3 className="mt-5 max-w-[85%] text-xl font-bold text-white sm:text-2xl">{course}</h3>
+                    <h3 className="mt-5 max-w-[85%] text-xl font-bold text-white sm:text-2xl">{course.name}</h3>
                     <Link
-                      to={`/courses/${courseType || 'offline'}`}
-                      className="group/link absolute bottom-6 left-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-gold"
+                      to={`/training-programs/${courseType || 'offline'}/${course.id}`}
+                      className="group/link mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-gold"
                     >
                       View course <ArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
                     </Link>

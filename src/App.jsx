@@ -16,6 +16,7 @@ import CoachProfile from './pages/CoachProfile';
 import Courses from './pages/Courses';
 import CourseDetail from './pages/CourseDetail';
 import TrainingPrograms from './pages/TrainingPrograms';
+import ProgramDetail from './pages/ProgramDetail';
 
 import ScrollToTop from './components/ScrollToTop';
 import IntroVideo from './components/IntroVideo';
@@ -41,6 +42,7 @@ function App() {
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:courseType" element={<CourseDetail />} />
           <Route path="/training-programs/:courseType" element={<TrainingPrograms />} />
+          <Route path="/training-programs/:courseType/:programId" element={<ProgramDetail />} />
           {/* <Route path="/login" element={<Login />} /> */}
           <Route path="/signup" element={<Signup />} />
           <Route path="/dashboard" element={<Dashboard />} />
