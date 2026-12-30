@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Home', path: '/', icon: AlignJustify },
   { label: 'Events', path: '/events', icon: AlignJustify },
   { label: 'Achievements', path: '/achievements', icon: AlignJustify },
+  { label: 'Courses', path: '/courses', icon: AlignJustify },
   { label: 'Contact', path: '/contact', icon: AlignJustify },
   { label: 'Portal Login', path: PORTAL_LOGIN_URL, icon: AlignJustify },
 ];

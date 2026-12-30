@@ -1,11 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Instagram, Youtube, ArrowRight, Mail, Phone, User, PenTool, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import LocationMap from '../components/LocationMap';
 import FireEmbersBackground from '../components/FireEmbersBackground';
 
 const Contact = ({ showHero = true, isShow = true }) => {
+    const location = useLocation();
     const [submitState, setSubmitState] = useState({ type: '', message: '' });
+    const prefilledMessage = location.state?.prefilledMessage || '';
+
+    useEffect(() => {
+        if (!location.state?.scrollToForm) return undefined;
+
+        const timeoutId = setTimeout(() => {
+            const formSection = document.getElementById('contact-form');
+            if (formSection) {
+                const top = formSection.getBoundingClientRect().top + window.scrollY - 105;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        }, 120);
+
+        return () => clearTimeout(timeoutId);
+    }, [location.state]);
 
     const handleInquirySubmit = (event) => {
         event.preventDefault();
@@ -78,7 +95,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
             )}
 
             {/* ── SECTION 2: Contact Form ── */}
-            <section className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+            <section id="contact-form" className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
                 {/* Left: Info */}
                 <motion.div
                     initial={{ opacity: 0, x: -30 }}
@@ -203,6 +220,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
                                     placeholder="Your Message / Program Interest..."
                                     rows="4"
                                     required
+                                    defaultValue={prefilledMessage}
                                     className="w-full bg-neutral-900/80 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-white/40 focus:border-accent-gold focus:ring-1 focus:ring-accent-gold focus:outline-none transition-all resize-none"
                                 />
                             </div>
@@ -283,7 +301,7 @@ const Contact = ({ showHero = true, isShow = true }) => {
                             fontWeight: 900,
                             letterSpacing: '0.06em',
                             color: 'transparent',
-                            WebkitTextStroke: '1.5px rgba(255,255,255,0.08)',
+                            WebkitTextStroke: '3px rgba(255,255,255,0.24)',
                             lineHeight: 1.1,
                             paddingTop: '2rem',
                             paddingBottom: '0.5rem',

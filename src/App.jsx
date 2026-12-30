@@ -13,6 +13,9 @@ import BareHandTechniques from './pages/BareHandTechniques';
 import StickFencing from './pages/StickFencing';
 import WeaponryTraining from './pages/WeaponryTraining';
 import CoachProfile from './pages/CoachProfile';
+import Courses from './pages/Courses';
+import CourseDetail from './pages/CourseDetail';
+import TrainingPrograms from './pages/TrainingPrograms';
 
 import ScrollToTop from './components/ScrollToTop';
 import IntroVideo from './components/IntroVideo';
@@ -35,6 +38,9 @@ function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:courseType" element={<CourseDetail />} />
+          <Route path="/training-programs/:courseType" element={<TrainingPrograms />} />
           {/* <Route path="/login" element={<Login />} /> */}
           <Route path="/signup" element={<Signup />} />
           <Route path="/dashboard" element={<Dashboard />} />
