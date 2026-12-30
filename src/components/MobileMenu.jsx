@@ -20,7 +20,7 @@ export default function MobileMenu() {
 
   const handleNavigate = (path) => {
     if (path.startsWith('http')) {
-      window.location.assign(path);
+      window.open(path, '_blank', 'noopener,noreferrer');
     } else {
       navigate(path);
     }

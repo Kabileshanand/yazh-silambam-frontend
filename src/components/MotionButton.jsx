@@ -32,6 +32,8 @@ const MotionButton = ({ label, className, to }) => {
     return (
       <a
         href={to}
+        target="_blank"
+        rel="noopener noreferrer"
         className={cn('motion-btn-container group', className)}
       >
         {buttonContent}

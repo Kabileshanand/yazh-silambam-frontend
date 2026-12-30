@@ -443,25 +443,28 @@ body {
   width: 100%;
   min-height: 100vh;
   display: flex;
-  align-items: flex-end;
-  padding-bottom: 5rem;
+  align-items: flex-start;
+  padding-top: 1rem;
   overflow: hidden;
 }
 
 .events-hero-bg {
   position: absolute;
   inset: 0;
-  background: url('/event page.jpeg') center center / cover no-repeat;
+  background: url('/event page.png') center center / cover no-repeat;
+  filter: brightness(1.18);
   z-index: 0;
 }
 
 .events-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.6) 50%,
-      rgba(0, 0, 0, 0.2) 100%);
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.5) 18%, transparent 42%),
+    linear-gradient(to right,
+      rgba(0, 0, 0, 0.58) 0%,
+      rgba(0, 0, 0, 0.34) 50%,
+      rgba(0, 0, 0, 0.08) 100%);
   z-index: 1;
 }
 
@@ -480,7 +483,7 @@ body {
 }
 
 .events-hero-title-top {
-  font-size: clamp(4rem, 10vw, 8rem);
+  font-size: clamp(3.25rem, 8vw, 6.5rem);
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -489,7 +492,7 @@ body {
 }
 
 .events-hero-title-bottom {
-  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-size: clamp(3rem, 7.2vw, 5.75rem);
   font-weight: 900;
   color: #ba0f16;
   font-style: italic;

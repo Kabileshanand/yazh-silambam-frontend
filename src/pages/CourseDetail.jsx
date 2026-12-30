@@ -80,9 +80,6 @@ const CourseDetail = () => {
             </ul>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link to={course.trainingPath} className="group inline-flex items-center gap-2 rounded-lg bg-accent-gold px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-accent-gold-dark">
-                Explore training <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-              </Link>
               <Link
                 to="/contact"
                 state={{

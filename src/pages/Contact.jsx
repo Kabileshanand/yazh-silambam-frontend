@@ -127,9 +127,9 @@ const Contact = ({ showHero = true, isShow = true }) => {
                                 <p className="text-[11px] font-semibold tracking-widest text-white/50 uppercase">Email Us</p>
                                 <a
                                     className="text-sm sm:text-base font-medium text-white hover:text-accent-gold transition-colors cursor-pointer"
-                                    href="mailto:yazhsilambam2022@gmail.com"
+                                    href="mailto:yazhsilambam2021@gmail.com"
                                 >
-                                    yazhsilambam2022@gmail.com
+                                    yazhsilambam2021@gmail.com
                                 </a>
                             </div>
                         </div>

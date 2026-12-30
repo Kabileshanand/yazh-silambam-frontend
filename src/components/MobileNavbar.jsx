@@ -8,6 +8,7 @@ const navItems = [
   { label: 'Home', path: '/', icon: AlignJustify },
   { label: 'Events', path: '/events', icon: AlignJustify },
   { label: 'Achievements', path: '/achievements', icon: AlignJustify },
+  { label: 'Courses', path: '/courses', icon: AlignJustify },
   { label: 'Contact', path: '/contact', icon: AlignJustify },
   { label: 'Portal Login', path: PORTAL_LOGIN_URL, icon: AlignJustify },
 ];
@@ -19,14 +20,14 @@ export default function MobileNavbar() {
 
   const handleNav = (path) => {
     if (path.startsWith('http')) {
-      window.location.assign(path);
+      window.open(path, '_blank', 'noopener,noreferrer');
     } else {
       navigate(path);
     }
     setIsOpen(false);
   };
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent px-4">
