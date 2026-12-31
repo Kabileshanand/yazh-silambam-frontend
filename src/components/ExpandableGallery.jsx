@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { eventsAPI } from "../api";
 
 const DEFAULT_PHOTOS = [
   {
@@ -48,41 +47,10 @@ const DEFAULT_PHOTOS = [
 
 export default function ExpandableGallery() {
   const [viewMode, setViewMode] = useState("stage"); // "stage" | "grid"
-  const [events, setEvents] = useState(DEFAULT_PHOTOS);
+  const events = DEFAULT_PHOTOS;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const res = await eventsAPI.getAll();
-        if (res.data.success && res.data.events && res.data.events.length > 0) {
-          const mappedEvents = res.data.events.map((e, index) => ({
-            id: e._id || e.id || `event-${index}`,
-            src: e.imageUrl,
-            alt: e.title,
-            title: e.title,
-            subtitle: e.subtitle,
-            category: e.category || "Academy Event",
-            date: e.date || "Recent Event",
-            location: e.location || "Salem, Tamil Nadu"
-          }));
-          setEvents(mappedEvents);
-        } else {
-          setEvents(DEFAULT_PHOTOS);
-        }
-      } catch (error) {
-        console.error("Error fetching events:", error);
-        setEvents(DEFAULT_PHOTOS);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchEvents();
-  }, []);
-
-  const displayPhotos = events.length > 0 ? events : DEFAULT_PHOTOS;
+  const displayPhotos = events;
   const currentPhoto = displayPhotos[currentIndex] || displayPhotos[0];
 
   const handleNext = () => {
@@ -92,8 +60,6 @@ export default function ExpandableGallery() {
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev - 1 + displayPhotos.length) % displayPhotos.length);
   };
-
-  if (loading) return null;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

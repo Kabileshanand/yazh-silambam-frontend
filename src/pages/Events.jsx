@@ -1,63 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Upload, ArrowLeft } from 'lucide-react';
 import ExpandableGallery from '../components/ExpandableGallery';
-import { eventsAPI } from '../api';
 import { MagicText } from '../components/ui/MagicText';
 import NeuralNoise from '../components/NeuralNoise';
 
 const Events = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const isAdmin = location.state?.role === 'admin';
-
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [newEvent, setNewEvent] = useState({ title: '', subtitle: '' });
-  const [file, setFile] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
-
-  const handleFileChange = (e) => {
-    if (e.target.files[0]) {
-      setFile(e.target.files[0]);
-    }
-  };
-
-  const handleAddEvent = async (e) => {
-    e.preventDefault();
-    if (!file) return alert('Please select an image file');
-    setIsSubmitting(true);
-    try {
-      const uploadRes = await eventsAPI.uploadImage(file);
-      if (!uploadRes.data.success) {
-        throw new Error(uploadRes.data.error || 'Upload failed');
-      }
-
-      const eventData = {
-        title: newEvent.title,
-        subtitle: newEvent.subtitle,
-        imageUrl: uploadRes.data.imageUrl
-      };
-      const createRes = await eventsAPI.create(eventData);
-
-      if (createRes.data.success) {
-        alert('Event added successfully!');
-        setShowAddForm(false);
-        setNewEvent({ title: '', subtitle: '' });
-        setFile(null);
-        setRefreshKey(prev => prev + 1);
-      } else {
-        throw new Error(createRes.data.error || 'Database save failed');
-      }
-    } catch (err) {
-      console.error(err);
-      alert(err.message);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div
       className="relative min-h-screen bg-black text-white overflow-x-hidden pb-24"
@@ -68,49 +15,6 @@ const Events = () => {
 
       {/* Dark overlay for rich contrast */}
       <div className="fixed inset-0 bg-black/80 backdrop-blur-[1px] pointer-events-none z-0" />
-
-      {/* Admin Panel Toolbar if applicable */}
-      {isAdmin && (
-        <div className="fixed top-0 left-0 w-full bg-neutral-900/90 backdrop-blur-md border-b border-white/10 z-[100] p-4 flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-white p-2 cursor-pointer">
-              <ArrowLeft />
-            </button>
-            <h2 className="text-xl font-bold text-accent-gold hidden md:block">Admin Panel: Manage Events</h2>
-          </div>
-          <button
-            onClick={() => setShowAddForm(!showAddForm)}
-            className="bg-accent-gold hover:bg-accent-gold-dark text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 cursor-pointer transition-colors"
-          >
-            {showAddForm ? 'Cancel' : <><Upload size={18} /> Add Event Image</>}
-          </button>
-        </div>
-      )}
-
-      {showAddForm && isAdmin && (
-        <div className="pt-24 pb-8 px-4 max-w-2xl mx-auto z-40 relative">
-          <div className="bg-neutral-900 border border-white/10 rounded-2xl p-6 shadow-xl">
-            <h3 className="text-2xl font-bold mb-6">Upload New Event Photo</h3>
-            <form onSubmit={handleAddEvent} className="space-y-4">
-              <div>
-                <label className="block text-sm text-gray-400 mb-1">Event Title</label>
-                <input required type="text" className="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-accent-gold" value={newEvent.title} onChange={e => setNewEvent({ ...newEvent, title: e.target.value })} placeholder="e.g., SNS Academy Performance" />
-              </div>
-              <div>
-                <label className="block text-sm text-gray-400 mb-1">Subtitle / Description</label>
-                <input required type="text" className="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-accent-gold" value={newEvent.subtitle} onChange={e => setNewEvent({ ...newEvent, subtitle: e.target.value })} placeholder="e.g., Traditional salutations showcase" />
-              </div>
-              <div>
-                <label className="block text-sm text-gray-400 mb-1">Event Image</label>
-                <input required type="file" accept="image/*" onChange={handleFileChange} className="w-full text-white file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-accent-gold/15 file:text-accent-gold hover:file:bg-accent-gold/25 cursor-pointer" />
-              </div>
-              <button type="submit" disabled={isSubmitting} className="w-full bg-accent-gold hover:bg-accent-gold-dark text-white font-bold py-3.5 rounded-xl mt-4 shadow-lg disabled:opacity-50 transition-all cursor-pointer">
-                {isSubmitting ? 'Uploading to Supabase...' : 'Save Event to Gallery'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ── Section 1: Full-screen hero ── */}
       <section className="events-hero">
@@ -175,7 +79,7 @@ const Events = () => {
             </p>
           </motion.div>
 
-          <ExpandableGallery key={refreshKey} />
+          <ExpandableGallery />
         </div>
       </section>
 

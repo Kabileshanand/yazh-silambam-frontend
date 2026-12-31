@@ -7,8 +7,6 @@ import Achievements from './pages/Achievements';
 import Contact from './pages/Contact';
 // Portal login is handled by the external Google Apps Script deployment.
 // import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Signup from './pages/Signup';
 import BareHandTechniques from './pages/BareHandTechniques';
 import StickFencing from './pages/StickFencing';
 import WeaponryTraining from './pages/WeaponryTraining';
@@ -47,8 +45,6 @@ function App() {
           <Route path="/training-programs/:courseType" element={<TrainingPrograms />} />
           <Route path="/training-programs/:courseType/:programId" element={<ProgramDetail />} />
           {/* <Route path="/login" element={<Login />} /> */}
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/bare-hand-techniques" element={<BareHandTechniques />} />
           <Route path="/stick-fencing" element={<StickFencing />} />
           <Route path="/weaponry-training" element={<WeaponryTraining />} />
