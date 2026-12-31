@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import NeuralNoise from '../components/NeuralNoise';
+import FlowButton from '../components/FlowButton';
 import { programs } from '../data/programs';
 
 const TrainingPrograms = () => {
@@ -76,12 +77,11 @@ const TrainingPrograms = () => {
                       #{courseIndex + 1}
                     </span>
                     <h3 className="mt-5 max-w-[85%] text-xl font-bold text-white sm:text-2xl">{course.name}</h3>
-                    <Link
+                    <FlowButton
                       to={`/training-programs/${courseType || 'offline'}/${course.id}`}
-                      className="group/link mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-gold"
                     >
-                      View course <ArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
-                    </Link>
+                      View course
+                    </FlowButton>
                   </motion.article>
                 ))}
               </div>

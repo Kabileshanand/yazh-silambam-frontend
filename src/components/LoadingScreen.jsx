@@ -1,28 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 
 export default function LoadingScreen() {
     const [isLoading, setIsLoading] = useState(true);
+    const location = useLocation();
 
     useEffect(() => {
-        if (isLoading) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-    }, [isLoading]);
+        document.body.style.overflow = 'hidden';
 
-    useEffect(() => {
-        // Fast, smooth initial entrance (1s max)
-        const timer = setTimeout(() => {
+        const timer = window.setTimeout(() => {
             setIsLoading(false);
-        }, 1000); 
+            document.body.style.overflow = '';
+        }, 2000);
 
         return () => {
-            clearTimeout(timer);
+            window.clearTimeout(timer);
             document.body.style.overflow = '';
         };
-    }, []);
+    }, [location.pathname, location.search, location.hash]);
 
     return (
         <AnimatePresence>
@@ -42,7 +38,8 @@ export default function LoadingScreen() {
                         justifyContent: 'center',
                         alignItems: 'center',
                         zIndex: 99999,
-                        background: '#0a0a0a',
+                        background: 'rgba(10, 10, 10, 0.72)',
+                        backdropFilter: 'blur(3px)',
                     }}
                 >
                     <motion.div
@@ -74,4 +71,3 @@ export default function LoadingScreen() {
         </AnimatePresence>
     );
 }
-

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { programs } from '../data/programs';
+import FlowButton from './FlowButton';
 
 const ProgramsSection = ({ courseType = 'offline' }) => (
   <section className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8">
@@ -58,12 +57,11 @@ const ProgramsSection = ({ courseType = 'offline' }) => (
                   #{courseIndex + 1}
                 </span>
                 <h4 className="mt-5 max-w-[85%] text-xl font-bold text-white sm:text-2xl">{course.name}</h4>
-                <Link
+                <FlowButton
                   to={`/training-programs/${courseType}/${course.id}`}
-                  className="group/link mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-gold"
                 >
-                  View course <ArrowRight size={16} className="transition-transform group-hover/link:translate-x-1" />
-                </Link>
+                  View course
+                </FlowButton>
               </motion.article>
             ))}
           </div>

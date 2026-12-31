@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useNavigate } from 'react-router-dom';
 
-const MotionButton = ({ label, className, to }) => {
+const MotionButton = ({ label, className, to, state }) => {
   const navigate = useNavigate();
   const isExternal = to?.startsWith('http');
 
@@ -12,7 +12,7 @@ const MotionButton = ({ label, className, to }) => {
     if (isExternal) {
       window.location.assign(to);
     } else {
-      navigate(to);
+      navigate(to, { state });
     }
   };
 

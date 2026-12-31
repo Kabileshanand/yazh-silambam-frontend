@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import MotionButton from "./MotionButton";
 
 const projects = [
   {
@@ -27,7 +27,6 @@ const projects = [
 export const ImagesScrollingAnimation = () => {
   const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const navigate = useNavigate();
 
   const handleScroll = () => {
     if (!containerRef.current) return;
@@ -89,15 +88,11 @@ export const ImagesScrollingAnimation = () => {
                   <h3 className="text-3xl md:text-4xl font-bold mb-3 md:mb-5 text-white tracking-tight">{project.title}</h3>
                   <p className="text-base text-slate-300 leading-relaxed mb-7 md:mb-9 font-normal">{project.description}</p>
 
-                  <motion.button
-                    className="inline-flex items-center gap-3 px-8 py-3.5 bg-accent-gold text-white border border-white/10 rounded-full text-[0.95rem] font-semibold tracking-wider cursor-pointer shadow-[0_4px_20px_rgba(235,76,76,0.25)] transition-all duration-300 hover:bg-[#c0392b] hover:-translate-y-0.5 hover:shadow-[0_6px_25px_rgba(235,76,76,0.45)] group/cta w-full md:w-auto justify-center"
-                    onClick={() => navigate(project.route)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <span>Explore Techniques</span>
-                    <ArrowRight size={18} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
-                  </motion.button>
+                  <MotionButton
+                    to={project.route}
+                    label="Explore Techniques"
+                    className="explore-motion-btn"
+                  />
                 </div>
               </motion.div>
             </div>

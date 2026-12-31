@@ -21,12 +21,15 @@ import ProgramDetail from './pages/ProgramDetail';
 import ScrollToTop from './components/ScrollToTop';
 import IntroVideo from './components/IntroVideo';
 import MobileNavbar from './components/MobileNavbar';
+import LoadingScreen from './components/LoadingScreen';
+import Footer from './components/Footer';
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <IntroVideo />
+      <LoadingScreen />
       <div className="min-h-screen relative">
         <div className="hidden md:block">
           <Navbar />
@@ -51,6 +54,7 @@ function App() {
           <Route path="/weaponry-training" element={<WeaponryTraining />} />
           <Route path="/coach/:id" element={<CoachProfile />} />
         </Routes>
+        <Footer />
       </div>
     </Router>
   );

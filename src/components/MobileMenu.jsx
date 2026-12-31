@@ -2,16 +2,16 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlignJustify, X } from 'lucide-react';
+import { AlignJustify, X, Home, CalendarDays, Trophy, GraduationCap, MessageCircle, LogIn } from 'lucide-react';
 import { PORTAL_LOGIN_URL } from '../constants';
 
 const navItems = [
-  { label: 'Home', path: '/', icon: AlignJustify },
-  { label: 'Events', path: '/events', icon: AlignJustify },
-  { label: 'Achievements', path: '/achievements', icon: AlignJustify },
-  { label: 'Courses', path: '/courses', icon: AlignJustify },
-  { label: 'Contact', path: '/contact', icon: AlignJustify },
-  { label: 'Portal Login', path: PORTAL_LOGIN_URL, icon: AlignJustify },
+  { label: 'Home', path: '/', icon: Home },
+  { label: 'Events', path: '/events', icon: CalendarDays },
+  { label: 'Achievements', path: '/achievements', icon: Trophy },
+  { label: 'Courses', path: '/courses', icon: GraduationCap },
+  { label: 'Contact', path: '/contact', icon: MessageCircle },
+  { label: 'Portal Login', path: PORTAL_LOGIN_URL, icon: LogIn },
 ];
 
 export default function MobileMenu() {

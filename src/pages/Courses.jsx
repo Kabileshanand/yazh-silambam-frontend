@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import NeuralNoise from '../components/NeuralNoise';
 import CourseArtwork from '../components/CourseArtwork';
 import ProgramsSection from '../components/ProgramsSection';
+import MotionButton from '../components/MotionButton';
 
 const courseCards = [
   {
@@ -83,13 +83,22 @@ const Courses = () => {
               <div className="order-2 flex flex-col justify-center p-5 md:order-2 md:p-8">
                 <h2 className="text-xl font-bold text-white md:text-2xl">{title}</h2>
                 <p className="mt-2 text-sm leading-6 text-white/55">{description}</p>
-                <Link to={`/courses/${id === 'offline-course' ? 'offline' : 'online'}`} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-gold px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-accent-gold-dark">
-                  View {label.toLowerCase()} course <ArrowRight size={15} />
-                </Link>
+                <div className="mt-5">
+                  <MotionButton
+                    label="Join Now"
+                    to="/contact"
+                    state={{
+                      prefilledMessage: `Hi, I'm interested in joining the ${label.toLowerCase()} Silambam course. Please share the schedule, fees, and enrollment details.`,
+                      scrollToForm: true,
+                    }}
+                    className="inline-flex"
+                  />
+                </div>
               </div>
               <CourseArtwork
                 images={images}
                 label={label}
+                reverseImages={id === 'online-course'}
                 imageClassName="h-[110%] w-[58%]"
                 className="relative order-1 h-56 w-full md:order-1 md:h-full"
               />
